@@ -1,0 +1,42 @@
+{
+ "runs": [
+  {
+   "id": "X-TL-N-vierendeel-s42-nocache",
+   "arm": "1_main",
+   "data": "X",
+   "variant": "TL",
+   "output_form": "N",
+   "family": "vierendeel",
+   "seed": 42,
+   "rank": 16,
+   "n_train": 900,
+   "lr": 0.001,
+   "args": [
+    "--variant",
+    "TL",
+    "--output_form",
+    "N",
+    "--member_feats",
+    "1",
+    "--data_dir",
+    "/home/kewei/FEA/sprint_x_vierendeel_het",
+    "--family",
+    "vierendeel",
+    "--data_tag",
+    "X",
+    "--seed",
+    "42",
+    "--K",
+    "1000",
+    "--lr",
+    "0.001",
+    "--rank",
+    "16",
+    "--alpha",
+    "32.0",
+    "--no_cache"
+   ],
+   "rel_cost": 1.0
+  }
+ ]
+}

@@ -1,0 +1,4983 @@
+{
+ "girder": {
+  "n_train": 1500,
+  "n_test": 200,
+  "params": [
+   "E",
+   "P",
+   "P_des",
+   "P_frac",
+   "asym",
+   "bf_ratio",
+   "box_b_ratio",
+   "cross_ratio",
+   "grad",
+   "h_ratio",
+   "lam_t",
+   "n_beams",
+   "n_g",
+   "n_nodes",
+   "n_per",
+   "n_spans",
+   "n_truss",
+   "n_x",
+   "overhang",
+   "rw",
+   "spacing",
+   "span",
+   "span_i",
+   "sup_ratio",
+   "t_slab",
+   "width"
+  ],
+  "cat": [
+   "kind",
+   "zoned"
+  ],
+  "same_seed": 0,
+  "exact_geom": 0,
+  "seed_range_train": [
+   9500000000,
+   9500001499
+  ],
+  "seed_range_test": [
+   9530000000,
+   9530000199
+  ],
+  "d_par_test": {
+   "min": 0.40026046812974386,
+   "p10": 0.5170840839390001,
+   "median": 0.6208781448349024,
+   "p90": 0.7585232866807688
+  },
+  "d_ref_train": {
+   "min": 0.2849173639079955,
+   "p10": 0.512385324870358,
+   "median": 0.6107624997759528,
+   "p90": 0.724643817882033
+  },
+  "rows": [
+   {
+    "file": "eaai_final_girder/final_test/truss_00000.npz",
+    "seed": 9530000000,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6469067253947872,
+    "nn_file": "sprint_x_girder/truss_train/truss_00763.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00001.npz",
+    "seed": 9530000001,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6059961462987519,
+    "nn_file": "sprint_x_girder/truss_train/truss_00313.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00002.npz",
+    "seed": 9530000002,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6224425712388912,
+    "nn_file": "sprint_x_girder/truss_train/truss_00152.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00003.npz",
+    "seed": 9530000003,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.570510393326037,
+    "nn_file": "sprint_x_girder/truss_train/truss_00290.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00004.npz",
+    "seed": 9530000004,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.609203024971838,
+    "nn_file": "sprint_x_girder/truss_train/truss_00352.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00005.npz",
+    "seed": 9530000005,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.40026046812974386,
+    "nn_file": "sprint_x_girder/truss_train/truss_00483.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00006.npz",
+    "seed": 9530000006,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6423096850489436,
+    "nn_file": "sprint_x_girder/truss_train/truss_01044.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00007.npz",
+    "seed": 9530000007,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.57382151516331,
+    "nn_file": "sprint_x_girder/truss_train/truss_01109.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00008.npz",
+    "seed": 9530000008,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7277381214007875,
+    "nn_file": "sprint_x_girder/truss_train/truss_01071.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00009.npz",
+    "seed": 9530000009,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7087690054541214,
+    "nn_file": "sprint_x_girder/truss_train/truss_00200.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00010.npz",
+    "seed": 9530000010,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8038696518196943,
+    "nn_file": "sprint_x_girder/truss_train/truss_01220.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00011.npz",
+    "seed": 9530000011,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5643513531664732,
+    "nn_file": "sprint_x_girder/truss_train/truss_00272.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00012.npz",
+    "seed": 9530000012,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5069298790072903,
+    "nn_file": "sprint_x_girder/truss_train/truss_00710.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00013.npz",
+    "seed": 9530000013,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5899873896292445,
+    "nn_file": "sprint_x_girder/truss_train/truss_00084.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00014.npz",
+    "seed": 9530000014,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5901299299251903,
+    "nn_file": "sprint_x_girder/truss_train/truss_01171.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00015.npz",
+    "seed": 9530000015,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5485452764270037,
+    "nn_file": "sprint_x_girder/truss_train/truss_00501.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00016.npz",
+    "seed": 9530000016,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5482244096849935,
+    "nn_file": "sprint_x_girder/truss_train/truss_00774.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00017.npz",
+    "seed": 9530000017,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.701873943209651,
+    "nn_file": "sprint_x_girder/truss_train/truss_01428.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00018.npz",
+    "seed": 9530000018,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5794602794941937,
+    "nn_file": "sprint_x_girder/truss_train/truss_00262.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00019.npz",
+    "seed": 9530000019,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6093084741732414,
+    "nn_file": "sprint_x_girder/truss_train/truss_00212.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00020.npz",
+    "seed": 9530000020,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6116690165250146,
+    "nn_file": "sprint_x_girder/truss_train/truss_01496.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00021.npz",
+    "seed": 9530000021,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.4173007302624447,
+    "nn_file": "sprint_x_girder/truss_train/truss_00895.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00022.npz",
+    "seed": 9530000022,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5614265374703603,
+    "nn_file": "sprint_x_girder/truss_train/truss_00825.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00023.npz",
+    "seed": 9530000023,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6691569726446761,
+    "nn_file": "sprint_x_girder/truss_train/truss_00532.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00024.npz",
+    "seed": 9530000024,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7585058405748274,
+    "nn_file": "sprint_x_girder/truss_train/truss_01031.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00025.npz",
+    "seed": 9530000025,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7191996811608438,
+    "nn_file": "sprint_x_girder/truss_train/truss_01394.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00026.npz",
+    "seed": 9530000026,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6386153694615924,
+    "nn_file": "sprint_x_girder/truss_train/truss_01433.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00027.npz",
+    "seed": 9530000027,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6875345786125148,
+    "nn_file": "sprint_x_girder/truss_train/truss_00664.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00028.npz",
+    "seed": 9530000028,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6420007659992661,
+    "nn_file": "sprint_x_girder/truss_train/truss_01443.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00029.npz",
+    "seed": 9530000029,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5671288920561778,
+    "nn_file": "sprint_x_girder/truss_train/truss_00944.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00030.npz",
+    "seed": 9530000030,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5802068298686623,
+    "nn_file": "sprint_x_girder/truss_train/truss_00114.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00031.npz",
+    "seed": 9530000031,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5632201488506762,
+    "nn_file": "sprint_x_girder/truss_train/truss_01090.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00032.npz",
+    "seed": 9530000032,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6353084962749651,
+    "nn_file": "sprint_x_girder/truss_train/truss_00265.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00033.npz",
+    "seed": 9530000033,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7858154676966567,
+    "nn_file": "sprint_x_girder/truss_train/truss_00655.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00034.npz",
+    "seed": 9530000034,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6234573785377356,
+    "nn_file": "sprint_x_girder/truss_train/truss_00080.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00035.npz",
+    "seed": 9530000035,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6418218322252109,
+    "nn_file": "sprint_x_girder/truss_train/truss_00021.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00036.npz",
+    "seed": 9530000036,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6043146795229364,
+    "nn_file": "sprint_x_girder/truss_train/truss_00348.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00037.npz",
+    "seed": 9530000037,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6756852429478307,
+    "nn_file": "sprint_x_girder/truss_train/truss_00034.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00038.npz",
+    "seed": 9530000038,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7620937659565977,
+    "nn_file": "sprint_x_girder/truss_train/truss_00919.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00039.npz",
+    "seed": 9530000039,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5502966107979008,
+    "nn_file": "sprint_x_girder/truss_train/truss_00725.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00040.npz",
+    "seed": 9530000040,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7467817995931954,
+    "nn_file": "sprint_x_girder/truss_train/truss_00114.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00041.npz",
+    "seed": 9530000041,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.49750253687131885,
+    "nn_file": "sprint_x_girder/truss_train/truss_00802.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00042.npz",
+    "seed": 9530000042,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5555969612136931,
+    "nn_file": "sprint_x_girder/truss_train/truss_01436.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00043.npz",
+    "seed": 9530000043,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8539103845535493,
+    "nn_file": "sprint_x_girder/truss_train/truss_00954.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00044.npz",
+    "seed": 9530000044,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5398979952961108,
+    "nn_file": "sprint_x_girder/truss_train/truss_00311.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00045.npz",
+    "seed": 9530000045,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6806208915076899,
+    "nn_file": "sprint_x_girder/truss_train/truss_01461.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00046.npz",
+    "seed": 9530000046,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.48600676581350133,
+    "nn_file": "sprint_x_girder/truss_train/truss_00636.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00047.npz",
+    "seed": 9530000047,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5086252814831258,
+    "nn_file": "sprint_x_girder/truss_train/truss_00026.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00048.npz",
+    "seed": 9530000048,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6472191966593319,
+    "nn_file": "sprint_x_girder/truss_train/truss_01047.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00049.npz",
+    "seed": 9530000049,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5048241856489136,
+    "nn_file": "sprint_x_girder/truss_train/truss_01265.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00050.npz",
+    "seed": 9530000050,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5677347926507029,
+    "nn_file": "sprint_x_girder/truss_train/truss_01431.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00051.npz",
+    "seed": 9530000051,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6246144058381341,
+    "nn_file": "sprint_x_girder/truss_train/truss_01283.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00052.npz",
+    "seed": 9530000052,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6570248337041404,
+    "nn_file": "sprint_x_girder/truss_train/truss_00732.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00053.npz",
+    "seed": 9530000053,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5054387158583225,
+    "nn_file": "sprint_x_girder/truss_train/truss_00301.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00054.npz",
+    "seed": 9530000054,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6528688509852577,
+    "nn_file": "sprint_x_girder/truss_train/truss_01293.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00055.npz",
+    "seed": 9530000055,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7716216835908126,
+    "nn_file": "sprint_x_girder/truss_train/truss_00888.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00056.npz",
+    "seed": 9530000056,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5966682592711313,
+    "nn_file": "sprint_x_girder/truss_train/truss_01406.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00057.npz",
+    "seed": 9530000057,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6840192401687225,
+    "nn_file": "sprint_x_girder/truss_train/truss_01494.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00058.npz",
+    "seed": 9530000058,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.42561482901075576,
+    "nn_file": "sprint_x_girder/truss_train/truss_00415.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00059.npz",
+    "seed": 9530000059,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5380964678350636,
+    "nn_file": "sprint_x_girder/truss_train/truss_00859.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00060.npz",
+    "seed": 9530000060,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7845817127152983,
+    "nn_file": "sprint_x_girder/truss_train/truss_00759.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00061.npz",
+    "seed": 9530000061,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6355164109912255,
+    "nn_file": "sprint_x_girder/truss_train/truss_01300.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00062.npz",
+    "seed": 9530000062,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5993231785224274,
+    "nn_file": "sprint_x_girder/truss_train/truss_00941.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00063.npz",
+    "seed": 9530000063,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.4865953394811402,
+    "nn_file": "sprint_x_girder/truss_train/truss_01039.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00064.npz",
+    "seed": 9530000064,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.709339155244288,
+    "nn_file": "sprint_x_girder/truss_train/truss_00628.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00065.npz",
+    "seed": 9530000065,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5947603491030001,
+    "nn_file": "sprint_x_girder/truss_train/truss_00490.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00066.npz",
+    "seed": 9530000066,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5102360914626328,
+    "nn_file": "sprint_x_girder/truss_train/truss_01219.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00067.npz",
+    "seed": 9530000067,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6489710966789469,
+    "nn_file": "sprint_x_girder/truss_train/truss_01294.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00068.npz",
+    "seed": 9530000068,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6391307289129549,
+    "nn_file": "sprint_x_girder/truss_train/truss_00370.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00069.npz",
+    "seed": 9530000069,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5846950139977224,
+    "nn_file": "sprint_x_girder/truss_train/truss_00146.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00070.npz",
+    "seed": 9530000070,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7048493570117912,
+    "nn_file": "sprint_x_girder/truss_train/truss_00291.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00071.npz",
+    "seed": 9530000071,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7031617820107172,
+    "nn_file": "sprint_x_girder/truss_train/truss_01163.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00072.npz",
+    "seed": 9530000072,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7698530674933279,
+    "nn_file": "sprint_x_girder/truss_train/truss_00254.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00073.npz",
+    "seed": 9530000073,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5972968154027479,
+    "nn_file": "sprint_x_girder/truss_train/truss_00398.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00074.npz",
+    "seed": 9530000074,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6334585744448186,
+    "nn_file": "sprint_x_girder/truss_train/truss_00978.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00075.npz",
+    "seed": 9530000075,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5715734853782457,
+    "nn_file": "sprint_x_girder/truss_train/truss_00571.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00076.npz",
+    "seed": 9530000076,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5779997384761806,
+    "nn_file": "sprint_x_girder/truss_train/truss_00613.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00077.npz",
+    "seed": 9530000077,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5681328716884086,
+    "nn_file": "sprint_x_girder/truss_train/truss_00355.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00078.npz",
+    "seed": 9530000078,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6620390387980993,
+    "nn_file": "sprint_x_girder/truss_train/truss_00795.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00079.npz",
+    "seed": 9530000079,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5246855007676438,
+    "nn_file": "sprint_x_girder/truss_train/truss_00973.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00080.npz",
+    "seed": 9530000080,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5876843856320234,
+    "nn_file": "sprint_x_girder/truss_train/truss_00522.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00081.npz",
+    "seed": 9530000081,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.64903457246803,
+    "nn_file": "sprint_x_girder/truss_train/truss_01207.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00082.npz",
+    "seed": 9530000082,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.501147123185432,
+    "nn_file": "sprint_x_girder/truss_train/truss_00478.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00083.npz",
+    "seed": 9530000083,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5945990722825212,
+    "nn_file": "sprint_x_girder/truss_train/truss_00715.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00084.npz",
+    "seed": 9530000084,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6378092886442908,
+    "nn_file": "sprint_x_girder/truss_train/truss_01305.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00085.npz",
+    "seed": 9530000085,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6606202423274483,
+    "nn_file": "sprint_x_girder/truss_train/truss_00257.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00086.npz",
+    "seed": 9530000086,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5796717978844792,
+    "nn_file": "sprint_x_girder/truss_train/truss_00828.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00087.npz",
+    "seed": 9530000087,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7729210325311324,
+    "nn_file": "sprint_x_girder/truss_train/truss_00867.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00088.npz",
+    "seed": 9530000088,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5488053287996768,
+    "nn_file": "sprint_x_girder/truss_train/truss_01484.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00089.npz",
+    "seed": 9530000089,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5766001428577213,
+    "nn_file": "sprint_x_girder/truss_train/truss_01345.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00090.npz",
+    "seed": 9530000090,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7591839059310204,
+    "nn_file": "sprint_x_girder/truss_train/truss_00741.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00091.npz",
+    "seed": 9530000091,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.752466018016557,
+    "nn_file": "sprint_x_girder/truss_train/truss_00684.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00092.npz",
+    "seed": 9530000092,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6239552411012192,
+    "nn_file": "sprint_x_girder/truss_train/truss_01133.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00093.npz",
+    "seed": 9530000093,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5844789135626238,
+    "nn_file": "sprint_x_girder/truss_train/truss_00925.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00094.npz",
+    "seed": 9530000094,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6259665397266058,
+    "nn_file": "sprint_x_girder/truss_train/truss_01373.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00095.npz",
+    "seed": 9530000095,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5044109609506771,
+    "nn_file": "sprint_x_girder/truss_train/truss_00989.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00096.npz",
+    "seed": 9530000096,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8019659578631545,
+    "nn_file": "sprint_x_girder/truss_train/truss_00142.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00097.npz",
+    "seed": 9530000097,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6790642839919345,
+    "nn_file": "sprint_x_girder/truss_train/truss_00759.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00098.npz",
+    "seed": 9530000098,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5621480673510885,
+    "nn_file": "sprint_x_girder/truss_train/truss_00179.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00099.npz",
+    "seed": 9530000099,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.4828758608707324,
+    "nn_file": "sprint_x_girder/truss_train/truss_00895.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00100.npz",
+    "seed": 9530000100,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5462545162733583,
+    "nn_file": "sprint_x_girder/truss_train/truss_00832.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00101.npz",
+    "seed": 9530000101,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5812570532443089,
+    "nn_file": "sprint_x_girder/truss_train/truss_00085.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00102.npz",
+    "seed": 9530000102,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.692090098889459,
+    "nn_file": "sprint_x_girder/truss_train/truss_00927.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00103.npz",
+    "seed": 9530000103,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5708300968637424,
+    "nn_file": "sprint_x_girder/truss_train/truss_01405.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00104.npz",
+    "seed": 9530000104,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7043535784949899,
+    "nn_file": "sprint_x_girder/truss_train/truss_01376.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00105.npz",
+    "seed": 9530000105,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5278952865637342,
+    "nn_file": "sprint_x_girder/truss_train/truss_00622.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00106.npz",
+    "seed": 9530000106,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6091282842239948,
+    "nn_file": "sprint_x_girder/truss_train/truss_01004.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00107.npz",
+    "seed": 9530000107,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6697700336749364,
+    "nn_file": "sprint_x_girder/truss_train/truss_00343.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00108.npz",
+    "seed": 9530000108,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5444123144152895,
+    "nn_file": "sprint_x_girder/truss_train/truss_01203.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00109.npz",
+    "seed": 9530000109,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.633358231832655,
+    "nn_file": "sprint_x_girder/truss_train/truss_01101.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00110.npz",
+    "seed": 9530000110,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.520344273006931,
+    "nn_file": "sprint_x_girder/truss_train/truss_00007.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00111.npz",
+    "seed": 9530000111,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5216444937840273,
+    "nn_file": "sprint_x_girder/truss_train/truss_00642.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00112.npz",
+    "seed": 9530000112,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7701615453734537,
+    "nn_file": "sprint_x_girder/truss_train/truss_00243.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00113.npz",
+    "seed": 9530000113,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5783542081369143,
+    "nn_file": "sprint_x_girder/truss_train/truss_01363.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00114.npz",
+    "seed": 9530000114,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5809682387051311,
+    "nn_file": "sprint_x_girder/truss_train/truss_01426.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00115.npz",
+    "seed": 9530000115,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7284490684527676,
+    "nn_file": "sprint_x_girder/truss_train/truss_00306.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00116.npz",
+    "seed": 9530000116,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6105714632735763,
+    "nn_file": "sprint_x_girder/truss_train/truss_00274.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00117.npz",
+    "seed": 9530000117,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6310385504534505,
+    "nn_file": "sprint_x_girder/truss_train/truss_00384.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00118.npz",
+    "seed": 9530000118,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7586803016342415,
+    "nn_file": "sprint_x_girder/truss_train/truss_00684.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00119.npz",
+    "seed": 9530000119,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.768295298318044,
+    "nn_file": "sprint_x_girder/truss_train/truss_00453.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00120.npz",
+    "seed": 9530000120,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5306582324841953,
+    "nn_file": "sprint_x_girder/truss_train/truss_01367.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00121.npz",
+    "seed": 9530000121,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6239739573356918,
+    "nn_file": "sprint_x_girder/truss_train/truss_01155.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00122.npz",
+    "seed": 9530000122,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.44568943697617786,
+    "nn_file": "sprint_x_girder/truss_train/truss_00877.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00123.npz",
+    "seed": 9530000123,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7946533052616424,
+    "nn_file": "sprint_x_girder/truss_train/truss_00625.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00124.npz",
+    "seed": 9530000124,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6095473511655363,
+    "nn_file": "sprint_x_girder/truss_train/truss_00268.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00125.npz",
+    "seed": 9530000125,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.652987951224525,
+    "nn_file": "sprint_x_girder/truss_train/truss_00775.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00126.npz",
+    "seed": 9530000126,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5746042936749319,
+    "nn_file": "sprint_x_girder/truss_train/truss_00862.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00127.npz",
+    "seed": 9530000127,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6251534682961093,
+    "nn_file": "sprint_x_girder/truss_train/truss_01157.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00128.npz",
+    "seed": 9530000128,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.45358668879048303,
+    "nn_file": "sprint_x_girder/truss_train/truss_01484.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00129.npz",
+    "seed": 9530000129,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.4323073854786043,
+    "nn_file": "sprint_x_girder/truss_train/truss_00033.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00130.npz",
+    "seed": 9530000130,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5035253058195165,
+    "nn_file": "sprint_x_girder/truss_train/truss_00427.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00131.npz",
+    "seed": 9530000131,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5289487456058711,
+    "nn_file": "sprint_x_girder/truss_train/truss_01468.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00132.npz",
+    "seed": 9530000132,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5375235946112518,
+    "nn_file": "sprint_x_girder/truss_train/truss_01007.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00133.npz",
+    "seed": 9530000133,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6425447008687176,
+    "nn_file": "sprint_x_girder/truss_train/truss_00785.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00134.npz",
+    "seed": 9530000134,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6821785034007225,
+    "nn_file": "sprint_x_girder/truss_train/truss_01402.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00135.npz",
+    "seed": 9530000135,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6375005542516213,
+    "nn_file": "sprint_x_girder/truss_train/truss_00562.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00136.npz",
+    "seed": 9530000136,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7088066141731175,
+    "nn_file": "sprint_x_girder/truss_train/truss_00082.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00137.npz",
+    "seed": 9530000137,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.659276466072434,
+    "nn_file": "sprint_x_girder/truss_train/truss_00152.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00138.npz",
+    "seed": 9530000138,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5881941541384373,
+    "nn_file": "sprint_x_girder/truss_train/truss_00763.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00139.npz",
+    "seed": 9530000139,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6101109889568619,
+    "nn_file": "sprint_x_girder/truss_train/truss_00713.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00140.npz",
+    "seed": 9530000140,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7596056374593252,
+    "nn_file": "sprint_x_girder/truss_train/truss_00185.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00141.npz",
+    "seed": 9530000141,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6417387789974562,
+    "nn_file": "sprint_x_girder/truss_train/truss_01018.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00142.npz",
+    "seed": 9530000142,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5207589625398497,
+    "nn_file": "sprint_x_girder/truss_train/truss_01479.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00143.npz",
+    "seed": 9530000143,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5928150895006387,
+    "nn_file": "sprint_x_girder/truss_train/truss_01375.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00144.npz",
+    "seed": 9530000144,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7579773585401122,
+    "nn_file": "sprint_x_girder/truss_train/truss_00961.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00145.npz",
+    "seed": 9530000145,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7741311954404615,
+    "nn_file": "sprint_x_girder/truss_train/truss_00583.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00146.npz",
+    "seed": 9530000146,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6915679227200239,
+    "nn_file": "sprint_x_girder/truss_train/truss_00749.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00147.npz",
+    "seed": 9530000147,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5687451375138447,
+    "nn_file": "sprint_x_girder/truss_train/truss_01185.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00148.npz",
+    "seed": 9530000148,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7153110176740558,
+    "nn_file": "sprint_x_girder/truss_train/truss_00606.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00149.npz",
+    "seed": 9530000149,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6017837080120653,
+    "nn_file": "sprint_x_girder/truss_train/truss_01459.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00150.npz",
+    "seed": 9530000150,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.726309994635128,
+    "nn_file": "sprint_x_girder/truss_train/truss_00078.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00151.npz",
+    "seed": 9530000151,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6842010668601614,
+    "nn_file": "sprint_x_girder/truss_train/truss_01330.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00152.npz",
+    "seed": 9530000152,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5178449719919298,
+    "nn_file": "sprint_x_girder/truss_train/truss_00778.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00153.npz",
+    "seed": 9530000153,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6508647112084159,
+    "nn_file": "sprint_x_girder/truss_train/truss_00930.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00154.npz",
+    "seed": 9530000154,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6725748373193663,
+    "nn_file": "sprint_x_girder/truss_train/truss_01371.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00155.npz",
+    "seed": 9530000155,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5742425780866248,
+    "nn_file": "sprint_x_girder/truss_train/truss_00026.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00156.npz",
+    "seed": 9530000156,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.665593449763194,
+    "nn_file": "sprint_x_girder/truss_train/truss_00719.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00157.npz",
+    "seed": 9530000157,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6656053987154711,
+    "nn_file": "sprint_x_girder/truss_train/truss_00243.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00158.npz",
+    "seed": 9530000158,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6939044937173755,
+    "nn_file": "sprint_x_girder/truss_train/truss_01277.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00159.npz",
+    "seed": 9530000159,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6130007288613236,
+    "nn_file": "sprint_x_girder/truss_train/truss_00459.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00160.npz",
+    "seed": 9530000160,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.565421211342931,
+    "nn_file": "sprint_x_girder/truss_train/truss_01069.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00161.npz",
+    "seed": 9530000161,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6193137184309137,
+    "nn_file": "sprint_x_girder/truss_train/truss_00151.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00162.npz",
+    "seed": 9530000162,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6969114802697018,
+    "nn_file": "sprint_x_girder/truss_train/truss_01190.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00163.npz",
+    "seed": 9530000163,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6037327246635107,
+    "nn_file": "sprint_x_girder/truss_train/truss_01290.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00164.npz",
+    "seed": 9530000164,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6115769676481362,
+    "nn_file": "sprint_x_girder/truss_train/truss_00457.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00165.npz",
+    "seed": 9530000165,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5807510104191537,
+    "nn_file": "sprint_x_girder/truss_train/truss_00760.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00166.npz",
+    "seed": 9530000166,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5475987710795115,
+    "nn_file": "sprint_x_girder/truss_train/truss_01207.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00167.npz",
+    "seed": 9530000167,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6059572446062177,
+    "nn_file": "sprint_x_girder/truss_train/truss_01362.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00168.npz",
+    "seed": 9530000168,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5522602550074649,
+    "nn_file": "sprint_x_girder/truss_train/truss_00373.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00169.npz",
+    "seed": 9530000169,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.4647432993767249,
+    "nn_file": "sprint_x_girder/truss_train/truss_00842.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00170.npz",
+    "seed": 9530000170,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.65640498555687,
+    "nn_file": "sprint_x_girder/truss_train/truss_00891.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00171.npz",
+    "seed": 9530000171,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5597224284280975,
+    "nn_file": "sprint_x_girder/truss_train/truss_00663.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00172.npz",
+    "seed": 9530000172,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5770500398045358,
+    "nn_file": "sprint_x_girder/truss_train/truss_00766.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00173.npz",
+    "seed": 9530000173,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6567903222093229,
+    "nn_file": "sprint_x_girder/truss_train/truss_00776.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00174.npz",
+    "seed": 9530000174,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5709759914398557,
+    "nn_file": "sprint_x_girder/truss_train/truss_01239.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00175.npz",
+    "seed": 9530000175,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6926367748701063,
+    "nn_file": "sprint_x_girder/truss_train/truss_01485.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00176.npz",
+    "seed": 9530000176,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6650838116452271,
+    "nn_file": "sprint_x_girder/truss_train/truss_00499.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00177.npz",
+    "seed": 9530000177,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5831865694681303,
+    "nn_file": "sprint_x_girder/truss_train/truss_00210.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00178.npz",
+    "seed": 9530000178,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6315391322221345,
+    "nn_file": "sprint_x_girder/truss_train/truss_01098.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00179.npz",
+    "seed": 9530000179,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6822756554826876,
+    "nn_file": "sprint_x_girder/truss_train/truss_01235.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00180.npz",
+    "seed": 9530000180,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6431220263761698,
+    "nn_file": "sprint_x_girder/truss_train/truss_00867.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00181.npz",
+    "seed": 9530000181,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6361996576495551,
+    "nn_file": "sprint_x_girder/truss_train/truss_00005.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00182.npz",
+    "seed": 9530000182,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6777747732600331,
+    "nn_file": "sprint_x_girder/truss_train/truss_00429.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00183.npz",
+    "seed": 9530000183,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6153865465469132,
+    "nn_file": "sprint_x_girder/truss_train/truss_01404.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00184.npz",
+    "seed": 9530000184,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7964790445550021,
+    "nn_file": "sprint_x_girder/truss_train/truss_01279.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00185.npz",
+    "seed": 9530000185,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6615154685683905,
+    "nn_file": "sprint_x_girder/truss_train/truss_00276.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00186.npz",
+    "seed": 9530000186,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5871389079996636,
+    "nn_file": "sprint_x_girder/truss_train/truss_00261.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00187.npz",
+    "seed": 9530000187,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6976959927569445,
+    "nn_file": "sprint_x_girder/truss_train/truss_00365.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00188.npz",
+    "seed": 9530000188,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7798404245382405,
+    "nn_file": "sprint_x_girder/truss_train/truss_00404.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00189.npz",
+    "seed": 9530000189,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.4679049598203096,
+    "nn_file": "sprint_x_girder/truss_train/truss_00446.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00190.npz",
+    "seed": 9530000190,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6144169105364079,
+    "nn_file": "sprint_x_girder/truss_train/truss_01417.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00191.npz",
+    "seed": 9530000191,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8029641513707059,
+    "nn_file": "sprint_x_girder/truss_train/truss_00230.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00192.npz",
+    "seed": 9530000192,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7627822814684022,
+    "nn_file": "sprint_x_girder/truss_train/truss_01414.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00193.npz",
+    "seed": 9530000193,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6477251577319141,
+    "nn_file": "sprint_x_girder/truss_train/truss_00490.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00194.npz",
+    "seed": 9530000194,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7462684763158189,
+    "nn_file": "sprint_x_girder/truss_train/truss_00067.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00195.npz",
+    "seed": 9530000195,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7239284437149106,
+    "nn_file": "sprint_x_girder/truss_train/truss_00787.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00196.npz",
+    "seed": 9530000196,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5904827510385056,
+    "nn_file": "sprint_x_girder/truss_train/truss_00114.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00197.npz",
+    "seed": 9530000197,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6863385504251841,
+    "nn_file": "sprint_x_girder/truss_train/truss_00156.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00198.npz",
+    "seed": 9530000198,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5793695643651043,
+    "nn_file": "sprint_x_girder/truss_train/truss_00676.npz"
+   },
+   {
+    "file": "eaai_final_girder/final_test/truss_00199.npz",
+    "seed": 9530000199,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.723348735343267,
+    "nn_file": "sprint_x_girder/truss_train/truss_01320.npz"
+   }
+  ]
+ },
+ "arch": {
+  "n_train": 1500,
+  "n_test": 200,
+  "params": [
+   "E",
+   "P",
+   "P_des",
+   "P_frac",
+   "asym",
+   "b_rib_ratio",
+   "b_tie_ratio",
+   "cross_ratio",
+   "edge",
+   "f_ratio",
+   "grad",
+   "h_cl",
+   "h_rib",
+   "h_tie",
+   "n_beams",
+   "n_lanes",
+   "n_nodes",
+   "n_panels",
+   "n_sw",
+   "n_truss",
+   "portal_ratio",
+   "span",
+   "split",
+   "str_ratio",
+   "strut_ratio",
+   "t_slab",
+   "w_c",
+   "w_sw",
+   "width"
+  ],
+  "cat": [
+   "hanger"
+  ],
+  "same_seed": 0,
+  "exact_geom": 0,
+  "seed_range_train": [
+   9400000000,
+   9400001612
+  ],
+  "seed_range_test": [
+   9430000000,
+   9430000208
+  ],
+  "d_par_test": {
+   "min": 0.4975924829336705,
+   "p10": 0.6308518084879232,
+   "median": 0.7313965792926522,
+   "p90": 0.817415894199016
+  },
+  "d_ref_train": {
+   "min": 0.4532804693062848,
+   "p10": 0.6288377660094276,
+   "median": 0.7294535463913286,
+   "p90": 0.8209926352127784
+  },
+  "rows": [
+   {
+    "file": "eaai_final_arch/final_test/truss_00000.npz",
+    "seed": 9430000000,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5918432625367618,
+    "nn_file": "sprint_x_arch/truss_train/truss_00408.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00001.npz",
+    "seed": 9430000001,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6939547224890914,
+    "nn_file": "sprint_x_arch/truss_train/truss_00176.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00002.npz",
+    "seed": 9430000002,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7084886600923266,
+    "nn_file": "sprint_x_arch/truss_train/truss_00965.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00003.npz",
+    "seed": 9430000003,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6179046624735717,
+    "nn_file": "sprint_x_arch/truss_train/truss_00825.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00004.npz",
+    "seed": 9430000004,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7790063424321401,
+    "nn_file": "sprint_x_arch/truss_train/truss_00482.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00005.npz",
+    "seed": 9430000005,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7275062085556293,
+    "nn_file": "sprint_x_arch/truss_train/truss_01072.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00006.npz",
+    "seed": 9430000006,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.9071115898972791,
+    "nn_file": "sprint_x_arch/truss_train/truss_00651.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00007.npz",
+    "seed": 9430000007,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6646366200347225,
+    "nn_file": "sprint_x_arch/truss_train/truss_00214.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00008.npz",
+    "seed": 9430000008,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7824842715404912,
+    "nn_file": "sprint_x_arch/truss_train/truss_00014.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00009.npz",
+    "seed": 9430000009,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8649902087091794,
+    "nn_file": "sprint_x_arch/truss_train/truss_00658.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00010.npz",
+    "seed": 9430000010,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8158271760249617,
+    "nn_file": "sprint_x_arch/truss_train/truss_01242.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00011.npz",
+    "seed": 9430000011,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7837694610968939,
+    "nn_file": "sprint_x_arch/truss_train/truss_00278.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00012.npz",
+    "seed": 9430000012,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7434633242473314,
+    "nn_file": "sprint_x_arch/truss_train/truss_00632.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00013.npz",
+    "seed": 9430000013,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7022017292784142,
+    "nn_file": "sprint_x_arch/truss_train/truss_00538.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00014.npz",
+    "seed": 9430000014,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7861382167868094,
+    "nn_file": "sprint_x_arch/truss_train/truss_00785.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00015.npz",
+    "seed": 9430000015,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6738893130040189,
+    "nn_file": "sprint_x_arch/truss_train/truss_00930.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00016.npz",
+    "seed": 9430000016,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7434848254640201,
+    "nn_file": "sprint_x_arch/truss_train/truss_00467.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00017.npz",
+    "seed": 9430000018,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.813426752362739,
+    "nn_file": "sprint_x_arch/truss_train/truss_00860.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00018.npz",
+    "seed": 9430000019,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.67758684035192,
+    "nn_file": "sprint_x_arch/truss_train/truss_00680.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00019.npz",
+    "seed": 9430000020,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7865476380813781,
+    "nn_file": "sprint_x_arch/truss_train/truss_00848.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00020.npz",
+    "seed": 9430000021,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5482257578506115,
+    "nn_file": "sprint_x_arch/truss_train/truss_00550.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00021.npz",
+    "seed": 9430000022,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6402717742293338,
+    "nn_file": "sprint_x_arch/truss_train/truss_00420.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00022.npz",
+    "seed": 9430000023,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8836816862814336,
+    "nn_file": "sprint_x_arch/truss_train/truss_00239.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00023.npz",
+    "seed": 9430000024,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7311149190423943,
+    "nn_file": "sprint_x_arch/truss_train/truss_01425.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00024.npz",
+    "seed": 9430000026,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.682442437009073,
+    "nn_file": "sprint_x_arch/truss_train/truss_00046.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00025.npz",
+    "seed": 9430000027,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7001116898880325,
+    "nn_file": "sprint_x_arch/truss_train/truss_00010.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00026.npz",
+    "seed": 9430000028,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.81882436114599,
+    "nn_file": "sprint_x_arch/truss_train/truss_01414.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00027.npz",
+    "seed": 9430000029,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6908429760258457,
+    "nn_file": "sprint_x_arch/truss_train/truss_00672.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00028.npz",
+    "seed": 9430000030,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7822811293126368,
+    "nn_file": "sprint_x_arch/truss_train/truss_01168.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00029.npz",
+    "seed": 9430000031,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7872365995529976,
+    "nn_file": "sprint_x_arch/truss_train/truss_00944.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00030.npz",
+    "seed": 9430000032,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7321832901137725,
+    "nn_file": "sprint_x_arch/truss_train/truss_01415.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00031.npz",
+    "seed": 9430000033,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5941719133207336,
+    "nn_file": "sprint_x_arch/truss_train/truss_00466.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00032.npz",
+    "seed": 9430000035,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6236579790618614,
+    "nn_file": "sprint_x_arch/truss_train/truss_00399.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00033.npz",
+    "seed": 9430000036,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.709412612675157,
+    "nn_file": "sprint_x_arch/truss_train/truss_00837.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00034.npz",
+    "seed": 9430000038,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7816709436526389,
+    "nn_file": "sprint_x_arch/truss_train/truss_00825.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00035.npz",
+    "seed": 9430000039,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7824902498998356,
+    "nn_file": "sprint_x_arch/truss_train/truss_01473.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00036.npz",
+    "seed": 9430000040,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6915632544539034,
+    "nn_file": "sprint_x_arch/truss_train/truss_00969.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00037.npz",
+    "seed": 9430000041,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7721070325245225,
+    "nn_file": "sprint_x_arch/truss_train/truss_00356.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00038.npz",
+    "seed": 9430000042,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6345562253532504,
+    "nn_file": "sprint_x_arch/truss_train/truss_01014.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00039.npz",
+    "seed": 9430000043,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7771245962571758,
+    "nn_file": "sprint_x_arch/truss_train/truss_00467.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00040.npz",
+    "seed": 9430000044,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7044359164678958,
+    "nn_file": "sprint_x_arch/truss_train/truss_01226.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00041.npz",
+    "seed": 9430000045,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7964361938637944,
+    "nn_file": "sprint_x_arch/truss_train/truss_00638.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00042.npz",
+    "seed": 9430000046,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6436718199275062,
+    "nn_file": "sprint_x_arch/truss_train/truss_00591.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00043.npz",
+    "seed": 9430000047,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7412094484526625,
+    "nn_file": "sprint_x_arch/truss_train/truss_01334.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00044.npz",
+    "seed": 9430000048,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6900656880647921,
+    "nn_file": "sprint_x_arch/truss_train/truss_01343.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00045.npz",
+    "seed": 9430000049,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7702028086452253,
+    "nn_file": "sprint_x_arch/truss_train/truss_01285.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00046.npz",
+    "seed": 9430000050,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7602962161384715,
+    "nn_file": "sprint_x_arch/truss_train/truss_00172.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00047.npz",
+    "seed": 9430000051,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6764053948053994,
+    "nn_file": "sprint_x_arch/truss_train/truss_01434.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00048.npz",
+    "seed": 9430000052,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7962130634956072,
+    "nn_file": "sprint_x_arch/truss_train/truss_00975.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00049.npz",
+    "seed": 9430000053,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7916779282624988,
+    "nn_file": "sprint_x_arch/truss_train/truss_00488.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00050.npz",
+    "seed": 9430000054,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7577778732317098,
+    "nn_file": "sprint_x_arch/truss_train/truss_01281.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00051.npz",
+    "seed": 9430000055,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6488217184441274,
+    "nn_file": "sprint_x_arch/truss_train/truss_00821.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00052.npz",
+    "seed": 9430000056,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8412360878802372,
+    "nn_file": "sprint_x_arch/truss_train/truss_00953.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00053.npz",
+    "seed": 9430000057,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7144887338667,
+    "nn_file": "sprint_x_arch/truss_train/truss_00017.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00054.npz",
+    "seed": 9430000059,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7455218685026656,
+    "nn_file": "sprint_x_arch/truss_train/truss_00330.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00055.npz",
+    "seed": 9430000060,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7379135124637982,
+    "nn_file": "sprint_x_arch/truss_train/truss_00687.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00056.npz",
+    "seed": 9430000061,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7163674127645705,
+    "nn_file": "sprint_x_arch/truss_train/truss_00797.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00057.npz",
+    "seed": 9430000062,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.783876978794176,
+    "nn_file": "sprint_x_arch/truss_train/truss_00473.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00058.npz",
+    "seed": 9430000063,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8289325059631149,
+    "nn_file": "sprint_x_arch/truss_train/truss_00999.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00059.npz",
+    "seed": 9430000064,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7581087238497684,
+    "nn_file": "sprint_x_arch/truss_train/truss_00966.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00060.npz",
+    "seed": 9430000065,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7435508916793694,
+    "nn_file": "sprint_x_arch/truss_train/truss_01309.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00061.npz",
+    "seed": 9430000066,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8120622798972055,
+    "nn_file": "sprint_x_arch/truss_train/truss_00056.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00062.npz",
+    "seed": 9430000067,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6378853300347492,
+    "nn_file": "sprint_x_arch/truss_train/truss_00680.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00063.npz",
+    "seed": 9430000068,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.723079993292734,
+    "nn_file": "sprint_x_arch/truss_train/truss_00451.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00064.npz",
+    "seed": 9430000069,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7105604346294258,
+    "nn_file": "sprint_x_arch/truss_train/truss_01123.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00065.npz",
+    "seed": 9430000070,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8239105848407938,
+    "nn_file": "sprint_x_arch/truss_train/truss_00389.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00066.npz",
+    "seed": 9430000071,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.524802432893363,
+    "nn_file": "sprint_x_arch/truss_train/truss_01140.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00067.npz",
+    "seed": 9430000072,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6756026464133585,
+    "nn_file": "sprint_x_arch/truss_train/truss_00522.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00068.npz",
+    "seed": 9430000073,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6748153866757879,
+    "nn_file": "sprint_x_arch/truss_train/truss_00689.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00069.npz",
+    "seed": 9430000074,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7378294783789997,
+    "nn_file": "sprint_x_arch/truss_train/truss_00806.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00070.npz",
+    "seed": 9430000075,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7103111125247522,
+    "nn_file": "sprint_x_arch/truss_train/truss_00750.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00071.npz",
+    "seed": 9430000076,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5776442343615561,
+    "nn_file": "sprint_x_arch/truss_train/truss_01388.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00072.npz",
+    "seed": 9430000077,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5378271749196478,
+    "nn_file": "sprint_x_arch/truss_train/truss_00131.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00073.npz",
+    "seed": 9430000078,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6223462975912452,
+    "nn_file": "sprint_x_arch/truss_train/truss_00814.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00074.npz",
+    "seed": 9430000079,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8118430343636364,
+    "nn_file": "sprint_x_arch/truss_train/truss_00132.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00075.npz",
+    "seed": 9430000080,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7796937977692128,
+    "nn_file": "sprint_x_arch/truss_train/truss_01491.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00076.npz",
+    "seed": 9430000081,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8816976747679874,
+    "nn_file": "sprint_x_arch/truss_train/truss_01037.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00077.npz",
+    "seed": 9430000082,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7929980727922196,
+    "nn_file": "sprint_x_arch/truss_train/truss_00600.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00078.npz",
+    "seed": 9430000083,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5917032456325095,
+    "nn_file": "sprint_x_arch/truss_train/truss_01461.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00079.npz",
+    "seed": 9430000084,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8330490562411491,
+    "nn_file": "sprint_x_arch/truss_train/truss_01390.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00080.npz",
+    "seed": 9430000085,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8033532057001329,
+    "nn_file": "sprint_x_arch/truss_train/truss_00423.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00081.npz",
+    "seed": 9430000086,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8065911021425263,
+    "nn_file": "sprint_x_arch/truss_train/truss_00307.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00082.npz",
+    "seed": 9430000087,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.780101586677614,
+    "nn_file": "sprint_x_arch/truss_train/truss_00951.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00083.npz",
+    "seed": 9430000088,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7240397315786894,
+    "nn_file": "sprint_x_arch/truss_train/truss_00186.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00084.npz",
+    "seed": 9430000089,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7449092854871081,
+    "nn_file": "sprint_x_arch/truss_train/truss_00354.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00085.npz",
+    "seed": 9430000090,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6463717753538307,
+    "nn_file": "sprint_x_arch/truss_train/truss_01119.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00086.npz",
+    "seed": 9430000091,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6760869735838938,
+    "nn_file": "sprint_x_arch/truss_train/truss_00803.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00087.npz",
+    "seed": 9430000092,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6603938237322933,
+    "nn_file": "sprint_x_arch/truss_train/truss_00620.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00088.npz",
+    "seed": 9430000093,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6742674723392837,
+    "nn_file": "sprint_x_arch/truss_train/truss_01067.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00089.npz",
+    "seed": 9430000094,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8124436867684746,
+    "nn_file": "sprint_x_arch/truss_train/truss_01353.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00090.npz",
+    "seed": 9430000095,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7483918320958773,
+    "nn_file": "sprint_x_arch/truss_train/truss_00619.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00091.npz",
+    "seed": 9430000096,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7297501561771765,
+    "nn_file": "sprint_x_arch/truss_train/truss_01479.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00092.npz",
+    "seed": 9430000097,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8416285652286819,
+    "nn_file": "sprint_x_arch/truss_train/truss_00336.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00093.npz",
+    "seed": 9430000099,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7316782395429101,
+    "nn_file": "sprint_x_arch/truss_train/truss_00753.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00094.npz",
+    "seed": 9430000101,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7332800436853574,
+    "nn_file": "sprint_x_arch/truss_train/truss_00146.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00095.npz",
+    "seed": 9430000102,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6313180420527853,
+    "nn_file": "sprint_x_arch/truss_train/truss_00585.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00096.npz",
+    "seed": 9430000103,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7747642901103824,
+    "nn_file": "sprint_x_arch/truss_train/truss_00865.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00097.npz",
+    "seed": 9430000104,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6594808164366184,
+    "nn_file": "sprint_x_arch/truss_train/truss_00103.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00098.npz",
+    "seed": 9430000105,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6128336866049323,
+    "nn_file": "sprint_x_arch/truss_train/truss_00151.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00099.npz",
+    "seed": 9430000106,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7509250985465826,
+    "nn_file": "sprint_x_arch/truss_train/truss_00187.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00100.npz",
+    "seed": 9430000107,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8049657824379293,
+    "nn_file": "sprint_x_arch/truss_train/truss_00037.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00101.npz",
+    "seed": 9430000108,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8348903415972063,
+    "nn_file": "sprint_x_arch/truss_train/truss_01127.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00102.npz",
+    "seed": 9430000109,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8178526664991003,
+    "nn_file": "sprint_x_arch/truss_train/truss_00220.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00103.npz",
+    "seed": 9430000110,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.817367363943451,
+    "nn_file": "sprint_x_arch/truss_train/truss_00041.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00104.npz",
+    "seed": 9430000111,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7114390301894795,
+    "nn_file": "sprint_x_arch/truss_train/truss_01259.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00105.npz",
+    "seed": 9430000112,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7670468530223291,
+    "nn_file": "sprint_x_arch/truss_train/truss_00430.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00106.npz",
+    "seed": 9430000113,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7539152890026747,
+    "nn_file": "sprint_x_arch/truss_train/truss_00455.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00107.npz",
+    "seed": 9430000114,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.677046608446307,
+    "nn_file": "sprint_x_arch/truss_train/truss_00532.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00108.npz",
+    "seed": 9430000115,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7786917641899346,
+    "nn_file": "sprint_x_arch/truss_train/truss_00755.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00109.npz",
+    "seed": 9430000116,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7204750964690926,
+    "nn_file": "sprint_x_arch/truss_train/truss_01391.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00110.npz",
+    "seed": 9430000117,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8751776045876869,
+    "nn_file": "sprint_x_arch/truss_train/truss_00556.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00111.npz",
+    "seed": 9430000118,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7602477896960377,
+    "nn_file": "sprint_x_arch/truss_train/truss_00238.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00112.npz",
+    "seed": 9430000119,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7736526788607696,
+    "nn_file": "sprint_x_arch/truss_train/truss_01028.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00113.npz",
+    "seed": 9430000120,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7323119841825176,
+    "nn_file": "sprint_x_arch/truss_train/truss_01055.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00114.npz",
+    "seed": 9430000121,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8814658027847273,
+    "nn_file": "sprint_x_arch/truss_train/truss_01161.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00115.npz",
+    "seed": 9430000122,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6547115707315059,
+    "nn_file": "sprint_x_arch/truss_train/truss_01024.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00116.npz",
+    "seed": 9430000123,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7812853485083676,
+    "nn_file": "sprint_x_arch/truss_train/truss_00784.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00117.npz",
+    "seed": 9430000124,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.73912125888687,
+    "nn_file": "sprint_x_arch/truss_train/truss_00342.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00118.npz",
+    "seed": 9430000125,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6788496177712315,
+    "nn_file": "sprint_x_arch/truss_train/truss_00411.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00119.npz",
+    "seed": 9430000126,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7002391247398562,
+    "nn_file": "sprint_x_arch/truss_train/truss_00822.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00120.npz",
+    "seed": 9430000127,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.4975924829336705,
+    "nn_file": "sprint_x_arch/truss_train/truss_00431.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00121.npz",
+    "seed": 9430000128,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7944659689610872,
+    "nn_file": "sprint_x_arch/truss_train/truss_00176.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00122.npz",
+    "seed": 9430000129,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8585967020515023,
+    "nn_file": "sprint_x_arch/truss_train/truss_00443.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00123.npz",
+    "seed": 9430000130,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7586011079771927,
+    "nn_file": "sprint_x_arch/truss_train/truss_00719.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00124.npz",
+    "seed": 9430000131,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8855557241690453,
+    "nn_file": "sprint_x_arch/truss_train/truss_00032.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00125.npz",
+    "seed": 9430000132,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.677434282539016,
+    "nn_file": "sprint_x_arch/truss_train/truss_00496.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00126.npz",
+    "seed": 9430000133,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6684196537188947,
+    "nn_file": "sprint_x_arch/truss_train/truss_01429.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00127.npz",
+    "seed": 9430000134,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8007822180460317,
+    "nn_file": "sprint_x_arch/truss_train/truss_01418.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00128.npz",
+    "seed": 9430000135,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6316573896749986,
+    "nn_file": "sprint_x_arch/truss_train/truss_00013.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00129.npz",
+    "seed": 9430000136,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6107279043793351,
+    "nn_file": "sprint_x_arch/truss_train/truss_01232.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00130.npz",
+    "seed": 9430000137,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6082881972613764,
+    "nn_file": "sprint_x_arch/truss_train/truss_01313.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00131.npz",
+    "seed": 9430000138,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7598080970754081,
+    "nn_file": "sprint_x_arch/truss_train/truss_00354.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00132.npz",
+    "seed": 9430000139,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6774030466723456,
+    "nn_file": "sprint_x_arch/truss_train/truss_01080.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00133.npz",
+    "seed": 9430000140,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6963665597795868,
+    "nn_file": "sprint_x_arch/truss_train/truss_00479.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00134.npz",
+    "seed": 9430000141,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8018688473263584,
+    "nn_file": "sprint_x_arch/truss_train/truss_00391.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00135.npz",
+    "seed": 9430000142,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6645960007374406,
+    "nn_file": "sprint_x_arch/truss_train/truss_00522.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00136.npz",
+    "seed": 9430000143,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6610460754973575,
+    "nn_file": "sprint_x_arch/truss_train/truss_00991.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00137.npz",
+    "seed": 9430000144,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6821054057960922,
+    "nn_file": "sprint_x_arch/truss_train/truss_01065.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00138.npz",
+    "seed": 9430000145,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6186490067609524,
+    "nn_file": "sprint_x_arch/truss_train/truss_01422.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00139.npz",
+    "seed": 9430000146,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.811472419197445,
+    "nn_file": "sprint_x_arch/truss_train/truss_01487.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00140.npz",
+    "seed": 9430000147,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7278071410775403,
+    "nn_file": "sprint_x_arch/truss_train/truss_00839.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00141.npz",
+    "seed": 9430000148,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7459311000044103,
+    "nn_file": "sprint_x_arch/truss_train/truss_01066.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00142.npz",
+    "seed": 9430000149,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7433547098578428,
+    "nn_file": "sprint_x_arch/truss_train/truss_01377.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00143.npz",
+    "seed": 9430000150,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7121917635640983,
+    "nn_file": "sprint_x_arch/truss_train/truss_00733.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00144.npz",
+    "seed": 9430000151,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6638620206176272,
+    "nn_file": "sprint_x_arch/truss_train/truss_00716.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00145.npz",
+    "seed": 9430000152,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7603654323777466,
+    "nn_file": "sprint_x_arch/truss_train/truss_01121.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00146.npz",
+    "seed": 9430000153,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7909467637247355,
+    "nn_file": "sprint_x_arch/truss_train/truss_01148.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00147.npz",
+    "seed": 9430000154,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7695215702176189,
+    "nn_file": "sprint_x_arch/truss_train/truss_01441.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00148.npz",
+    "seed": 9430000155,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.743794274597436,
+    "nn_file": "sprint_x_arch/truss_train/truss_00167.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00149.npz",
+    "seed": 9430000156,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.672237327373886,
+    "nn_file": "sprint_x_arch/truss_train/truss_00354.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00150.npz",
+    "seed": 9430000157,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7041949603699267,
+    "nn_file": "sprint_x_arch/truss_train/truss_01391.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00151.npz",
+    "seed": 9430000158,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6795942584220412,
+    "nn_file": "sprint_x_arch/truss_train/truss_01137.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00152.npz",
+    "seed": 9430000159,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.762022791121416,
+    "nn_file": "sprint_x_arch/truss_train/truss_00791.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00153.npz",
+    "seed": 9430000160,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7458358725735639,
+    "nn_file": "sprint_x_arch/truss_train/truss_00067.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00154.npz",
+    "seed": 9430000161,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8508957857762218,
+    "nn_file": "sprint_x_arch/truss_train/truss_00461.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00155.npz",
+    "seed": 9430000162,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7370226864878596,
+    "nn_file": "sprint_x_arch/truss_train/truss_00605.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00156.npz",
+    "seed": 9430000163,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6974876511798889,
+    "nn_file": "sprint_x_arch/truss_train/truss_01149.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00157.npz",
+    "seed": 9430000164,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6168264964883768,
+    "nn_file": "sprint_x_arch/truss_train/truss_01434.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00158.npz",
+    "seed": 9430000165,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6364166127504879,
+    "nn_file": "sprint_x_arch/truss_train/truss_00467.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00159.npz",
+    "seed": 9430000166,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7789387204437817,
+    "nn_file": "sprint_x_arch/truss_train/truss_00951.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00160.npz",
+    "seed": 9430000167,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7594470458024298,
+    "nn_file": "sprint_x_arch/truss_train/truss_00214.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00161.npz",
+    "seed": 9430000168,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.689270766148899,
+    "nn_file": "sprint_x_arch/truss_train/truss_00789.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00162.npz",
+    "seed": 9430000169,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7666809935795997,
+    "nn_file": "sprint_x_arch/truss_train/truss_00480.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00163.npz",
+    "seed": 9430000170,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6545020680093162,
+    "nn_file": "sprint_x_arch/truss_train/truss_00089.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00164.npz",
+    "seed": 9430000171,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7890249233468652,
+    "nn_file": "sprint_x_arch/truss_train/truss_00098.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00165.npz",
+    "seed": 9430000172,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8116862128333608,
+    "nn_file": "sprint_x_arch/truss_train/truss_00744.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00166.npz",
+    "seed": 9430000173,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6825022501669756,
+    "nn_file": "sprint_x_arch/truss_train/truss_01487.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00167.npz",
+    "seed": 9430000174,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6780401826674854,
+    "nn_file": "sprint_x_arch/truss_train/truss_01136.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00168.npz",
+    "seed": 9430000175,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.620367220125836,
+    "nn_file": "sprint_x_arch/truss_train/truss_01474.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00169.npz",
+    "seed": 9430000176,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7625493189359153,
+    "nn_file": "sprint_x_arch/truss_train/truss_00006.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00170.npz",
+    "seed": 9430000177,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7766476478701007,
+    "nn_file": "sprint_x_arch/truss_train/truss_00330.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00171.npz",
+    "seed": 9430000178,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6766643433007967,
+    "nn_file": "sprint_x_arch/truss_train/truss_00381.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00172.npz",
+    "seed": 9430000179,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6739546002247712,
+    "nn_file": "sprint_x_arch/truss_train/truss_00393.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00173.npz",
+    "seed": 9430000180,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6740256598790463,
+    "nn_file": "sprint_x_arch/truss_train/truss_00444.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00174.npz",
+    "seed": 9430000181,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6266557064041641,
+    "nn_file": "sprint_x_arch/truss_train/truss_01415.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00175.npz",
+    "seed": 9430000182,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7780678467645047,
+    "nn_file": "sprint_x_arch/truss_train/truss_00383.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00176.npz",
+    "seed": 9430000183,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6854891362792016,
+    "nn_file": "sprint_x_arch/truss_train/truss_00385.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00177.npz",
+    "seed": 9430000184,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.747490303177932,
+    "nn_file": "sprint_x_arch/truss_train/truss_00611.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00178.npz",
+    "seed": 9430000185,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6936337620111628,
+    "nn_file": "sprint_x_arch/truss_train/truss_01027.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00179.npz",
+    "seed": 9430000186,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7904993284515732,
+    "nn_file": "sprint_x_arch/truss_train/truss_01488.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00180.npz",
+    "seed": 9430000187,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7430260206202995,
+    "nn_file": "sprint_x_arch/truss_train/truss_00835.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00181.npz",
+    "seed": 9430000188,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7230323296540184,
+    "nn_file": "sprint_x_arch/truss_train/truss_01488.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00182.npz",
+    "seed": 9430000189,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6500536958927827,
+    "nn_file": "sprint_x_arch/truss_train/truss_00368.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00183.npz",
+    "seed": 9430000190,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.9010300237696329,
+    "nn_file": "sprint_x_arch/truss_train/truss_01133.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00184.npz",
+    "seed": 9430000192,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8361218977060848,
+    "nn_file": "sprint_x_arch/truss_train/truss_00628.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00185.npz",
+    "seed": 9430000193,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7067728404127064,
+    "nn_file": "sprint_x_arch/truss_train/truss_00489.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00186.npz",
+    "seed": 9430000194,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5834218254123369,
+    "nn_file": "sprint_x_arch/truss_train/truss_01188.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00187.npz",
+    "seed": 9430000195,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6732128886444546,
+    "nn_file": "sprint_x_arch/truss_train/truss_00113.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00188.npz",
+    "seed": 9430000197,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6012787078205045,
+    "nn_file": "sprint_x_arch/truss_train/truss_01039.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00189.npz",
+    "seed": 9430000198,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7039639139446794,
+    "nn_file": "sprint_x_arch/truss_train/truss_01384.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00190.npz",
+    "seed": 9430000199,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7261256771822282,
+    "nn_file": "sprint_x_arch/truss_train/truss_01271.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00191.npz",
+    "seed": 9430000200,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7874203698683394,
+    "nn_file": "sprint_x_arch/truss_train/truss_01219.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00192.npz",
+    "seed": 9430000201,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7073162292844826,
+    "nn_file": "sprint_x_arch/truss_train/truss_00925.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00193.npz",
+    "seed": 9430000202,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7232646201992576,
+    "nn_file": "sprint_x_arch/truss_train/truss_00074.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00194.npz",
+    "seed": 9430000203,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6996570260792488,
+    "nn_file": "sprint_x_arch/truss_train/truss_01124.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00195.npz",
+    "seed": 9430000204,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6607847347803255,
+    "nn_file": "sprint_x_arch/truss_train/truss_00434.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00196.npz",
+    "seed": 9430000205,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6819205009444252,
+    "nn_file": "sprint_x_arch/truss_train/truss_00365.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00197.npz",
+    "seed": 9430000206,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.832030517877096,
+    "nn_file": "sprint_x_arch/truss_train/truss_00826.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00198.npz",
+    "seed": 9430000207,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6813238241121079,
+    "nn_file": "sprint_x_arch/truss_train/truss_01181.npz"
+   },
+   {
+    "file": "eaai_final_arch/final_test/truss_00199.npz",
+    "seed": 9430000208,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7027349959681995,
+    "nn_file": "sprint_x_arch/truss_train/truss_00085.npz"
+   }
+  ]
+ },
+ "vierendeel": {
+  "n_train": 1500,
+  "n_test": 200,
+  "params": [
+   "E",
+   "P",
+   "P_des",
+   "P_frac",
+   "asym",
+   "ch_ratio",
+   "chb_ratio",
+   "cross_ratio",
+   "depth",
+   "edge",
+   "grad",
+   "h_cl",
+   "n_beams",
+   "n_lanes",
+   "n_nodes",
+   "n_panels",
+   "n_sw",
+   "n_truss",
+   "portal_ratio",
+   "post_ratio",
+   "span",
+   "strut_ratio",
+   "t_slab",
+   "w_c",
+   "w_sw",
+   "width"
+  ],
+  "cat": [
+   "through"
+  ],
+  "same_seed": 0,
+  "exact_geom": 0,
+  "seed_range_train": [
+   9600000000,
+   9600001499
+  ],
+  "seed_range_test": [
+   9630000000,
+   9630000199
+  ],
+  "d_par_test": {
+   "min": 0.42986881331170396,
+   "p10": 0.5925264943606869,
+   "median": 0.6853890695496818,
+   "p90": 0.7908457254390048
+  },
+  "d_ref_train": {
+   "min": 0.39804258397704845,
+   "p10": 0.596562718242654,
+   "median": 0.7005941862960747,
+   "p90": 0.8037888297162084
+  },
+  "rows": [
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00000.npz",
+    "seed": 9630000000,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7202371793481495,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00299.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00001.npz",
+    "seed": 9630000001,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.9355925034212159,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01380.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00002.npz",
+    "seed": 9630000002,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7248708404524882,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00609.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00003.npz",
+    "seed": 9630000003,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6827770368683058,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01418.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00004.npz",
+    "seed": 9630000004,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.648422408779256,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00535.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00005.npz",
+    "seed": 9630000005,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6768229222313135,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01242.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00006.npz",
+    "seed": 9630000006,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.790718953499088,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00913.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00007.npz",
+    "seed": 9630000007,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6184068868582958,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00727.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00008.npz",
+    "seed": 9630000008,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7529330886798269,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00914.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00009.npz",
+    "seed": 9630000009,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7064511353302102,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00143.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00010.npz",
+    "seed": 9630000010,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8237656362930772,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00654.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00011.npz",
+    "seed": 9630000011,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6243847511559943,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00518.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00012.npz",
+    "seed": 9630000012,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7786555077061884,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00199.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00013.npz",
+    "seed": 9630000013,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7703840173388841,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01455.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00014.npz",
+    "seed": 9630000014,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.42986881331170396,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01147.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00015.npz",
+    "seed": 9630000015,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7043923624427009,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01108.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00016.npz",
+    "seed": 9630000016,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6310963558988063,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01025.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00017.npz",
+    "seed": 9630000017,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6391913628940088,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00477.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00018.npz",
+    "seed": 9630000018,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7717870472120913,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00935.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00019.npz",
+    "seed": 9630000019,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6648187442156818,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00192.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00020.npz",
+    "seed": 9630000020,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6071911444186107,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00803.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00021.npz",
+    "seed": 9630000021,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7446786629969042,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00525.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00022.npz",
+    "seed": 9630000022,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7533467807248068,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01314.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00023.npz",
+    "seed": 9630000023,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6999082844910262,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01222.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00024.npz",
+    "seed": 9630000024,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7460196242969953,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00939.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00025.npz",
+    "seed": 9630000025,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6064952633151531,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01388.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00026.npz",
+    "seed": 9630000026,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7059396084930549,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00719.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00027.npz",
+    "seed": 9630000027,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.652802562880418,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00246.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00028.npz",
+    "seed": 9630000028,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7176812158053816,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00314.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00029.npz",
+    "seed": 9630000029,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6337090186875375,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00425.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00030.npz",
+    "seed": 9630000030,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6227404491755807,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00405.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00031.npz",
+    "seed": 9630000031,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.582387489020915,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01354.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00032.npz",
+    "seed": 9630000032,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6597272280724378,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01392.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00033.npz",
+    "seed": 9630000033,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.780772092387567,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00460.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00034.npz",
+    "seed": 9630000034,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8371806349795328,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01087.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00035.npz",
+    "seed": 9630000035,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7797473158537916,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01197.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00036.npz",
+    "seed": 9630000036,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6729106626109969,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00898.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00037.npz",
+    "seed": 9630000037,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8313129654102546,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00931.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00038.npz",
+    "seed": 9630000038,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7344208136977349,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00528.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00039.npz",
+    "seed": 9630000039,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7080445861448086,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00180.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00040.npz",
+    "seed": 9630000040,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7768068024384505,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01014.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00041.npz",
+    "seed": 9630000041,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6383155034655461,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00601.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00042.npz",
+    "seed": 9630000042,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6449155132763701,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01080.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00043.npz",
+    "seed": 9630000043,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6362901727108213,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00624.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00044.npz",
+    "seed": 9630000044,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6985623621541436,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00521.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00045.npz",
+    "seed": 9630000045,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7229915844803173,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01399.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00046.npz",
+    "seed": 9630000046,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6183817808475632,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00690.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00047.npz",
+    "seed": 9630000047,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7079737422794001,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00299.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00048.npz",
+    "seed": 9630000048,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8084734721741866,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00396.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00049.npz",
+    "seed": 9630000049,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6654122000613085,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00995.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00050.npz",
+    "seed": 9630000050,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6818596859808526,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00045.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00051.npz",
+    "seed": 9630000051,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7957292658265481,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01380.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00052.npz",
+    "seed": 9630000052,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6527553674719517,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01283.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00053.npz",
+    "seed": 9630000053,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5024032643612454,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01201.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00054.npz",
+    "seed": 9630000054,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6081825509605581,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00414.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00055.npz",
+    "seed": 9630000055,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.647103622165091,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01095.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00056.npz",
+    "seed": 9630000056,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5206640728234034,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00471.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00057.npz",
+    "seed": 9630000057,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8380586485357353,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00341.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00058.npz",
+    "seed": 9630000058,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6718625226492392,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00011.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00059.npz",
+    "seed": 9630000059,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7808930102327712,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00787.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00060.npz",
+    "seed": 9630000060,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6966451894391926,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00023.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00061.npz",
+    "seed": 9630000061,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7712408792868287,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01201.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00062.npz",
+    "seed": 9630000062,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7327073094242821,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01278.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00063.npz",
+    "seed": 9630000063,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7780896139270039,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00549.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00064.npz",
+    "seed": 9630000064,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7133291024784296,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01153.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00065.npz",
+    "seed": 9630000065,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7317405278804897,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01173.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00066.npz",
+    "seed": 9630000066,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5811016700769384,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00335.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00067.npz",
+    "seed": 9630000067,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5700059641568127,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00483.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00068.npz",
+    "seed": 9630000068,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6780950682430923,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00790.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00069.npz",
+    "seed": 9630000069,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6076705739395148,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01175.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00070.npz",
+    "seed": 9630000070,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.742960051032133,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00845.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00071.npz",
+    "seed": 9630000071,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6700668117308846,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01132.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00072.npz",
+    "seed": 9630000072,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5634321230855953,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00281.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00073.npz",
+    "seed": 9630000073,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6672722312292756,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01406.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00074.npz",
+    "seed": 9630000074,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7207643637849133,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01208.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00075.npz",
+    "seed": 9630000075,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6868937944536193,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01228.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00076.npz",
+    "seed": 9630000076,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6654051018614873,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00460.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00077.npz",
+    "seed": 9630000077,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6363324373108064,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01392.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00078.npz",
+    "seed": 9630000078,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.47291566503189325,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00874.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00079.npz",
+    "seed": 9630000079,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6553626529573077,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00981.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00080.npz",
+    "seed": 9630000080,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6856835021356261,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01020.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00081.npz",
+    "seed": 9630000081,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6290560849421095,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00220.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00082.npz",
+    "seed": 9630000082,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6771884598600503,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00293.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00083.npz",
+    "seed": 9630000083,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5997131777389225,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00408.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00084.npz",
+    "seed": 9630000084,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8409383453424231,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00923.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00085.npz",
+    "seed": 9630000085,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7056090259233487,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01451.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00086.npz",
+    "seed": 9630000086,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.730141125370447,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01430.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00087.npz",
+    "seed": 9630000087,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7770794066526729,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00525.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00088.npz",
+    "seed": 9630000088,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.549178401312684,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00809.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00089.npz",
+    "seed": 9630000089,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.689613042872604,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01033.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00090.npz",
+    "seed": 9630000090,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6562179929812068,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00918.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00091.npz",
+    "seed": 9630000091,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7384023815351093,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00226.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00092.npz",
+    "seed": 9630000092,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.614918082715187,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00658.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00093.npz",
+    "seed": 9630000093,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6224163744362126,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00479.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00094.npz",
+    "seed": 9630000094,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7408627034900639,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00358.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00095.npz",
+    "seed": 9630000095,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7661951476098972,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00858.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00096.npz",
+    "seed": 9630000096,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6754231675604585,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01364.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00097.npz",
+    "seed": 9630000097,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7039673626060794,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00364.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00098.npz",
+    "seed": 9630000098,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.773257171537486,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00593.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00099.npz",
+    "seed": 9630000099,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6751782626538402,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00499.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00100.npz",
+    "seed": 9630000100,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6183350176367508,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00186.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00101.npz",
+    "seed": 9630000101,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6735913390110572,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00127.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00102.npz",
+    "seed": 9630000102,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.666015410529094,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00934.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00103.npz",
+    "seed": 9630000103,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6899294680500357,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00803.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00104.npz",
+    "seed": 9630000104,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.727267051352287,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00934.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00105.npz",
+    "seed": 9630000105,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7561923381691059,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00642.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00106.npz",
+    "seed": 9630000106,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6831641678363816,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00881.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00107.npz",
+    "seed": 9630000107,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6235733860063788,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00079.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00108.npz",
+    "seed": 9630000108,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7083638163068829,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00391.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00109.npz",
+    "seed": 9630000109,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6262492623165098,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01238.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00110.npz",
+    "seed": 9630000110,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8467655650798327,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00773.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00111.npz",
+    "seed": 9630000111,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6823168871578054,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00571.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00112.npz",
+    "seed": 9630000112,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.58085698803069,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01028.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00113.npz",
+    "seed": 9630000113,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7553371369591797,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00354.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00114.npz",
+    "seed": 9630000114,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6878293004132066,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00504.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00115.npz",
+    "seed": 9630000115,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6402517471927149,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01117.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00116.npz",
+    "seed": 9630000116,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7599646142173255,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00700.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00117.npz",
+    "seed": 9630000117,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6043200043153804,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00867.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00118.npz",
+    "seed": 9630000118,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.791986672898255,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00915.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00119.npz",
+    "seed": 9630000119,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6335504200690127,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00704.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00120.npz",
+    "seed": 9630000120,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7297823082850929,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01234.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00121.npz",
+    "seed": 9630000121,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7160393217939525,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00515.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00122.npz",
+    "seed": 9630000122,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6766850197678369,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00920.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00123.npz",
+    "seed": 9630000123,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5960962525578681,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00328.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00124.npz",
+    "seed": 9630000124,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6848736264089528,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01343.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00125.npz",
+    "seed": 9630000125,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.9406870250048365,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01074.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00126.npz",
+    "seed": 9630000126,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7177922310264483,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00560.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00127.npz",
+    "seed": 9630000127,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8064890110626672,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01014.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00128.npz",
+    "seed": 9630000128,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5109147813355607,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00540.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00129.npz",
+    "seed": 9630000129,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7817969355337948,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01207.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00130.npz",
+    "seed": 9630000130,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6670058541382535,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00612.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00131.npz",
+    "seed": 9630000131,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7202148113364684,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00014.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00132.npz",
+    "seed": 9630000132,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5666848681314212,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00651.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00133.npz",
+    "seed": 9630000133,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7527237688077131,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01114.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00134.npz",
+    "seed": 9630000134,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8406119831169719,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00273.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00135.npz",
+    "seed": 9630000135,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.564710392638932,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00974.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00136.npz",
+    "seed": 9630000136,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7721620307982082,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00296.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00137.npz",
+    "seed": 9630000137,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8600189600164501,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00118.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00138.npz",
+    "seed": 9630000138,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.595287601483376,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00520.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00139.npz",
+    "seed": 9630000139,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7654195859610654,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00141.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00140.npz",
+    "seed": 9630000140,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6365585193004872,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00593.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00141.npz",
+    "seed": 9630000141,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6448132934811825,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00990.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00142.npz",
+    "seed": 9630000142,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6670217809887412,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00892.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00143.npz",
+    "seed": 9630000143,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7450589831904982,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00826.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00144.npz",
+    "seed": 9630000144,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6886296525350798,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00899.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00145.npz",
+    "seed": 9630000145,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6755299572014134,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00453.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00146.npz",
+    "seed": 9630000146,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6338047938809431,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00317.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00147.npz",
+    "seed": 9630000147,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7701291196418335,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00395.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00148.npz",
+    "seed": 9630000148,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7061564891728063,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00681.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00149.npz",
+    "seed": 9630000149,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.790144805066073,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00265.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00150.npz",
+    "seed": 9630000150,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8064622357070997,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00273.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00151.npz",
+    "seed": 9630000151,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5794228743936246,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00388.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00152.npz",
+    "seed": 9630000152,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6419149844111621,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01077.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00153.npz",
+    "seed": 9630000153,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6487145887265807,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00012.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00154.npz",
+    "seed": 9630000154,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7247304711048446,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01279.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00155.npz",
+    "seed": 9630000155,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7099462457053867,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00624.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00156.npz",
+    "seed": 9630000156,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6850946369637376,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00182.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00157.npz",
+    "seed": 9630000157,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6887930123678265,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01368.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00158.npz",
+    "seed": 9630000158,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.9448450015751939,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00773.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00159.npz",
+    "seed": 9630000159,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6448023675506092,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00052.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00160.npz",
+    "seed": 9630000160,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7322981296534663,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01121.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00161.npz",
+    "seed": 9630000161,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6228282363307122,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01240.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00162.npz",
+    "seed": 9630000162,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6276415256192194,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00206.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00163.npz",
+    "seed": 9630000163,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8212566259184163,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00151.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00164.npz",
+    "seed": 9630000164,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5402664412621007,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01091.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00165.npz",
+    "seed": 9630000165,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5926525639772625,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01147.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00166.npz",
+    "seed": 9630000166,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7244568965330916,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01041.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00167.npz",
+    "seed": 9630000167,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7562925170124891,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00743.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00168.npz",
+    "seed": 9630000168,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7555906605613041,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00025.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00169.npz",
+    "seed": 9630000169,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.596699103133625,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01465.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00170.npz",
+    "seed": 9630000170,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6407441509306816,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00530.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00171.npz",
+    "seed": 9630000171,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6613409995815869,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01385.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00172.npz",
+    "seed": 9630000172,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.840392584181284,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01018.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00173.npz",
+    "seed": 9630000173,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.619956497165862,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00787.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00174.npz",
+    "seed": 9630000174,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5541625918413374,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00337.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00175.npz",
+    "seed": 9630000175,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6560097466761484,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00700.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00176.npz",
+    "seed": 9630000176,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5913918678115067,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00640.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00177.npz",
+    "seed": 9630000177,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7232384214075529,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00074.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00178.npz",
+    "seed": 9630000178,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.712479424964006,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00716.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00179.npz",
+    "seed": 9630000179,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6590685877867832,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00376.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00180.npz",
+    "seed": 9630000180,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6994622479672751,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00234.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00181.npz",
+    "seed": 9630000181,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5964969727933097,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01414.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00182.npz",
+    "seed": 9630000182,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.8178539214057906,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01448.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00183.npz",
+    "seed": 9630000183,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6411121863773909,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00610.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00184.npz",
+    "seed": 9630000184,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5719501111238116,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01213.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00185.npz",
+    "seed": 9630000185,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6987975197509678,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00600.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00186.npz",
+    "seed": 9630000186,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6918507407178701,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00845.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00187.npz",
+    "seed": 9630000187,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6519899633631997,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01104.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00188.npz",
+    "seed": 9630000188,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.593218486501447,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00663.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00189.npz",
+    "seed": 9630000189,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7159391375114718,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01025.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00190.npz",
+    "seed": 9630000190,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7203334526919958,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00312.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00191.npz",
+    "seed": 9630000191,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6828362327980025,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00113.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00192.npz",
+    "seed": 9630000192,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.822023392693924,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00066.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00193.npz",
+    "seed": 9630000193,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5888876372141915,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00867.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00194.npz",
+    "seed": 9630000194,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.7135390914846353,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00119.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00195.npz",
+    "seed": 9630000195,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.722580132174312,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00998.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00196.npz",
+    "seed": 9630000196,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.690994514154331,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01108.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00197.npz",
+    "seed": 9630000197,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6579213938549231,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_00522.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00198.npz",
+    "seed": 9630000198,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.6427312715541763,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01087.npz"
+   },
+   {
+    "file": "eaai_final_vierendeel/final_test/truss_00199.npz",
+    "seed": 9630000199,
+    "same_seed": false,
+    "exact_geom": false,
+    "d_par": 0.5581689908834718,
+    "nn_file": "sprint_x_vierendeel/truss_train/truss_01189.npz"
+   }
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "definitions": "Paired intervals for the pre-declared decision-level measures on the sealed test (new file, post hoc, 2026-11-29; approved\nby the author the same day). No model is run: the frozen prediction files of L and N (150 epochs, seeds 0, 1, 2) are read\nwith the unchanged per-structure routine of eaai2_decision_L.process_file, and the bootstrap of eaai2_stats_L.run_stats is\nreproduced (2000 replicates, seed 20261114, base geometries resampled with replacement within each family; a drawn geometry\nbrings both section regimes).\n\nMeasures (edit state, main members, envelope sw_both), per section regime:\n  miss99   governing member missed beyond 1 % of the FE frame maximum            -> the key secondary criterion of the protocol:\n           L below N in both regimes with a paired interval that excludes zero\n  under5   predicted frame maximum more than 5 % below the FE maximum (descriptive; counts and intervals)\nReported: rate per seed and model, counts, Delta = mean over seeds of (rate_L - rate_N) with its 95 % percentile interval.\n\n  python code/eaai2_decision_ci_L.py --pred eaai_v2/results/sealed/final_v2/pred_test --out eaai_v2/results/sealed/compile_20261129/decision_ci.json\n",
+ "nboot": 2000,
+ "boot_seed": 20261114,
+ "n_geometries": 600,
+ "results": {
+  "het": {
+   "miss99": {
+    "n": 600,
+    "rate_L_e150_per_seed": [
+     0.02666666666666667,
+     0.03166666666666667,
+     0.041666666666666664
+    ],
+    "rate_N_e150_per_seed": [
+     0.08833333333333333,
+     0.085,
+     0.07
+    ],
+    "count_L_e150_per_seed": [
+     16,
+     19,
+     25
+    ],
+    "count_N_e150_per_seed": [
+     53,
+     51,
+     42
+    ],
+    "rate_L_e150": 0.03333333333333333,
+    "rate_N_e150": 0.0811111111111111,
+    "delta": -0.04777777777777777,
+    "ci95": [
+     -0.06444444444444443,
+     -0.03277777777777779
+    ]
+   },
+   "under5": {
+    "n": 600,
+    "rate_L_e150_per_seed": [
+     0.0,
+     0.0016666666666666668,
+     0.0
+    ],
+    "rate_N_e150_per_seed": [
+     0.013333333333333334,
+     0.016666666666666666,
+     0.016666666666666666
+    ],
+    "count_L_e150_per_seed": [
+     0,
+     1,
+     0
+    ],
+    "count_N_e150_per_seed": [
+     8,
+     10,
+     10
+    ],
+    "rate_L_e150": 0.0005555555555555556,
+    "rate_N_e150": 0.015555555555555555,
+    "delta": -0.014999999999999998,
+    "ci95": [
+     -0.022222222222222223,
+     -0.008888888888888889
+    ]
+   }
+  },
+  "homog": {
+   "miss99": {
+    "n": 600,
+    "rate_L_e150_per_seed": [
+     0.03333333333333333,
+     0.04666666666666667,
+     0.04
+    ],
+    "rate_N_e150_per_seed": [
+     0.08833333333333333,
+     0.08833333333333333,
+     0.1
+    ],
+    "count_L_e150_per_seed": [
+     20,
+     28,
+     24
+    ],
+    "count_N_e150_per_seed": [
+     53,
+     53,
+     60
+    ],
+    "rate_L_e150": 0.04,
+    "rate_N_e150": 0.09222222222222222,
+    "delta": -0.05222222222222221,
+    "ci95": [
+     -0.06833333333333333,
+     -0.03666666666666668
+    ]
+   },
+   "under5": {
+    "n": 600,
+    "rate_L_e150_per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rate_N_e150_per_seed": [
+     0.0016666666666666668,
+     0.013333333333333334,
+     0.0
+    ],
+    "count_L_e150_per_seed": [
+     0,
+     0,
+     0
+    ],
+    "count_N_e150_per_seed": [
+     1,
+     8,
+     0
+    ],
+    "rate_L_e150": 0.0,
+    "rate_N_e150": 0.005,
+    "delta": -0.005,
+    "ci95": [
+     -0.008888888888888889,
+     -0.0016666666666666668
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+% ARIS paper-harness skeleton for Elsevier journals (Engineering Applications of Artificial Intelligence; elsarticle, author-year).
+% Filled by tools/latex_build.py init; the lines between the %% markers are regenerated, everything else is yours.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dblfloatpagefraction}{0.75}
+\usepackage{xr-hyper}
+\externaldocument{main_applabels}
+\usepackage[hidelinks]{hyperref}
+\usepackage{adjustbox}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage{lineno}
+\linenumbers
+\graphicspath{{figures/}}
+\journal{Engineering Applications of Artificial Intelligence}
+
+\begin{document}
+\begin{frontmatter}
+\title{Learning structural dependence with exact load superposition: graph neural surrogates for multi-load bridge analysis}
+\author[a]{AUTHOR NAME\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\affiliation[a]{organization={ORGANIZATION}, city={CITY}, country={COUNTRY}}
+
+\begin{abstract}
+%% BEGIN abstract
+\input{sec/abstract}
+%% END abstract
+\end{abstract}
+
+\begin{highlights}
+%% BEGIN highlights
+\input{sec/highlights}
+%% END highlights
+\end{highlights}
+
+\begin{keyword}
+%% BEGIN keywords
+\input{sec/keywords}
+%% END keywords
+\end{keyword}
+\end{frontmatter}
+
+%% BEGIN sections
+\input{sec/1_introduction}
+\input{sec/2_related_work}
+\input{sec/3_method}
+\input{sec/4_results}
+\input{sec/5_discussion_and_limitations}
+\input{sec/6_conclusion}
+%% END sections
+
+% appendix omitted in this build; appendix labels are read from main.aux
+
+
+\section*{CRediT authorship contribution statement}
+AUTHOR NAME: Conceptualization, Methodology, Software, Writing -- original draft.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the authors used AI-assisted tools to draft and edit text. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
+
+\section*{Data availability}
+The source code (data generation, training, evaluation and figure scripts), the frozen evaluation protocol with its file hashes, the summary results of the sealed test and of the follow-up analyses, and the manuscript sources are openly available at \url{https://github.com/kewe1R3N/load-linear-bridge-gnn}. The generated bridge-frame datasets with their finite-element labels (about 5 GB) and the trained model checkpoints (about 15 GB) exceed the repository size limits and are available from the corresponding author on reasonable request.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\end{document}

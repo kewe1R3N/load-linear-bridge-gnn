@@ -1,0 +1,195 @@
+\section{Results}
+\label{sec:results}
+
+The results are organised around the accuracy gain of the parameterisation and what that gain depends on. We first quantify the gain on the sealed test, examine its relation to how superposition is enforced and how the operator is built, and then evaluate its engineering consequences and its scope. The primary evidence is the prespecified L--N comparison on the sealed test; other prespecified tests are termed \emph{sealed secondary}. Follow-up operator fitting on the sealed frames is \emph{post hoc}, while additional analyses on development frames and structural variations are \emph{exploratory}. Unless otherwise stated, the envelope endpoint is the P90 over frames of the normalised utilisation-envelope error on critical main members in the edited state (40 load placements; \cref{sec:method-eval}). Values are reported as heterogeneous / homogeneous sections and as means over three independently trained seeds evaluated on the same frames.
+
+\subsection{Accuracy gains from direct load-linear parameterisation}
+\label{sec:res_primary}
+
+% rank: sealed primary
+Directly encoding the known load dependence improves the multi-load envelope prediction on both primary endpoints (\cref{tab:primary}, \cref{fig:primary}a). After 150 epochs the P90 error is 0.0383 against 0.0570 on heterogeneous frames and 0.0281 against 0.0462 on homogeneous frames, a reduction of 32.9\% [30.2, 37.0] and 39.2\% [35.9, 41.9] (95\% bootstrap intervals over test geometries). This answers RQ1 and is the confirmatory result of the study.
+
+\begin{table}[!tbp]
+\centering
+\caption{Sealed primary comparison: P90 envelope error of L and its nonlinear twin N on the sealed test set (600 held-out base geometries, each as a heterogeneous and a homogeneous frame instance; three paired seeds). Reduction = relative reduction of L against N, with 95\% bootstrap interval over test geometries.}
+\label{tab:primary}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Budget & Endpoint & L & N & Reduction (95\% CI) & Per seed \\
+\midrule
+150 epochs & P1, heterogeneous & 0.0383 & 0.0570 & 32.9\% [30.2, 37.0] & 35.6, 33.8, 29.0\% \\
+150 epochs & P2, homogeneous & 0.0281 & 0.0462 & 39.2\% [35.9, 41.9] & 41.9, 41.7, 33.4\% \\
+75 epochs & P1, heterogeneous & 0.0541 & 0.1225 & 55.8\% [50.5, 62.6] & 50.6, 58.7, 57.4\% \\
+75 epochs & P2, homogeneous & 0.0411 & 0.0780 & 47.3\% [44.1, 50.2] & 48.8, 49.1, 43.7\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The observed gain extends across the three seeds, bridge families and section regimes. The reduction is positive for each of the three paired seeds, in each of the three families (28\% to 45\%) and in both section regimes; every interval excludes zero (\cref{tab:sealed_ci}, \ref{app:tables}). At the shorter budget of 75 epochs it is larger (55.8\% and 47.3\%), so N closes part of the difference between 75 and 150 epochs. In an exploratory check on development frames, doubling the training length to 300 epochs lowers the error of both models by about a quarter and leaves the reduction at 35\% in both regimes; the reduction stays at about 35\% (\ref{app:e300}).
+
+It also holds for other states and loads. On the base state of the same frames, with the original section of the edited member, the errors are 0.0373 against 0.0563 and 0.0280 against 0.0467 (reductions of 33.8\% and 40.0\%). L is lower than N on every other pre-declared load endpoint (18\% to 43\%; \cref{fig:primary}b). The two HL-93 loadings, excluded from response-supervised training, show reductions of 35\% to 43\%, among the largest on the secondary load endpoints. These results illustrate the reuse of a structure-conditioned response relation for loading patterns absent from the training loads.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/v8_primary.pdf}
+\caption{(a) Sealed test: P90 envelope error of L and of its nonlinear twin N on the two primary endpoints at 150 epochs, the same endpoints at 75 epochs, and the three bridge families at 150 epochs. Large markers are means of three training seeds, small markers the individual seeds; the grey bar joins the two means and the number is the relative reduction of L against N. (b) Sealed test: relative reduction of the P90 error on the other pre-declared load endpoints at 150 epochs; the shaded band marks loadings excluded from response-supervised training. (c, d) Development girders with heterogeneous sections (exploratory, seed 0): difference between the predicted and the FE utilisation envelope of every main member, divided by the largest FE envelope value of the frame, for the girder with the largest endpoint error of N and for the girder with the largest endpoint error of L among frames 100--199. Members are ordered by their FE envelope; the grey band marks the members that enter the endpoint, and the dashed lines the endpoint error of each model.}
+\label{fig:primary}
+\end{figure}
+
+% rank: exploratory
+What a difference of this size means on a bridge is shown member by member for two development girders (\cref{fig:primary}c,d). On the girder that is worst for N, the envelope of N is too low on most of the highly utilised members, by up to 5.9\% of the frame maximum, while the errors of L stay within 2.4\% and have no common sign. On the girder that is worst for L, the endpoint error of L (3.5\%) comes from a single member, and N has an error of the same size on another one. In these two cases, the envelope endpoint is governed by one or a few members. The member-level view illustrates how a smaller envelope error can improve the estimation of highly utilised members.
+
+The following diagnostics examine how the same physical knowledge contributes when it is incorporated in other ways.
+
+\subsection{Accuracy and consistency under alternative enforcement strategies}
+\label{sec:res_placement}
+
+The primary comparison shows an accuracy benefit from direct load-linear parameterisation. We next examine whether the alternative enforcement procedures considered here reproduce that benefit. Post-training fits were analysed after the primary models were frozen, while the penalty experiments provide exploratory evidence on development frames. \Cref{fig:placement} separates the two quantities of interest, the envelope-level superposition discrepancy and the envelope error against FE (exact values in \cref{tab:placement}, \ref{app:values}).
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/v6_placement.pdf}
+\caption{Development frames 100--199 (exploratory). Horizontal axis: envelope-level superposition discrepancy; vertical axis: P90 envelope error against FE. Filled markers are models as trained (large: mean of three seeds; small: individual seeds); open markers at zero are the same models after a linear operator was fitted to them; the star and the horizontal line are L. The ochre arrow spans the discrepancies of N and of the penalty with $\lambda = 10$. Models that are exactly linear are drawn in a separate column at zero, which is not part of the axis of positive values; the percentages compare L with N on this development sample.}
+\label{fig:placement}
+\end{figure}
+
+\emph{Linear fit after training (post hoc on the sealed frames).} For each frame a linear operator is fitted by least squares to the predictions of N on $5n$ fitting loads of the kinds used in training, where $n$ is the number of loadable deck nodes; the procedure was fixed on development data before it was applied to the test frames. On the sealed test, the fitted operator has P90 envelope errors of 0.0550 / 0.0426, compared with 0.0570 / 0.0462 for N itself and 0.0383 / 0.0281 for L. Direct parameterisation therefore retains error reductions of 30.5\% [26.7, 33.7] / 34.1\% [31.1, 36.0] relative to the fitted operator, whose error is 1.44 / 1.52 times that of L. The fit supplies an exactly linear response map, but its coefficients still differ from the FE reference. It is also a predictor in its own right and not a faithful linearisation of N: its envelope differs from that of N by a P90 of 0.027 / 0.026 of the frame maximum (the limits set beforehand for the two comparisons are given in \ref{app:models}).
+
+\emph{Penalty during training (exploratory).} N was also trained with superposition penalties at $\lambda = 0.1$ and $\lambda = 10$ under the same 150-epoch budget, using three seeds. On development frames not used for checkpoint selection, $\lambda = 10$ reduces the envelope-level superposition discrepancy from 0.055 / 0.059 to 0.007 / 0.007 ($\lambda = 0.1$: 0.026 / 0.026). The corresponding FE-referenced envelope errors change from 0.0582 / 0.0448 to 0.0567 / 0.0449, compared with 0.0383 / 0.0287 for L; the smaller penalty gives 0.0568 / 0.0419. The penalty thus removes 7\% / 18\% of the difference between N and L at the smaller weight and 8\% / 0\% at the larger one, and neither setting reaches the accuracy of direct parameterisation under the comparison rule stated before the runs (\ref{app:models}). Fitting a linear operator to the penalised models does not change this (0.0559 / 0.0422 at $\lambda = 10$).
+
+These diagnostics distinguish consistency with the load-combination rule from the accuracy of the resulting response relation. Because utilisation and envelope formation discard signed force information, the discrepancy measures the engineering effect of superposition violations and does not by itself establish additivity of the member-force predictions; the exact linearity of L follows from its parameterisation (\cref{sec:method-L}). The next analysis tests whether the gap also appears in individual member-force predictions and operator errors.
+
+\subsection{Accuracy of the learned response operators}
+\label{sec:res_operator}
+
+An envelope measures the response relation through its maximum over load positions. To examine the accuracy of that relation directly, we compare member forces against FE for individual load cases, investigate the coverage of the fitting-load space, and evaluate a normalised spectral-norm operator error (\cref{fig:operator}; exact values in \cref{tab:operator}, \ref{app:values}). The case-level error is the utilisation of the force residual on the main members, divided by the largest FE utilisation of the case; we take the median over the load cases of a frame and report the P90 of these medians over frames. These exploratory analyses use development frames and loads not used in the linear fit. The rule specified before this diagnostic run requires L to have lower error than N and the fitted operator in both section groups on the three sets within the training load kinds.
+
+L has lower member-force error on all three load sets. Relative to L, the operator fitted to N has errors 1.26 / 1.23 times as large for combined dead and live load, 1.40 / 1.47 times as large for fresh draws from the mixed training kinds, and 1.59 / 1.73 times as large for a single axle on one side of the deck. The three-seed ranges do not overlap on any of these sets. A projection of these test loads onto the row space of the fitting-load matrix of each frame leaves no residual to three decimals in at least 90\% of the frames, so the fitted operator is not extrapolating on them; the full-rank fitting analysis below examines whether incomplete coverage of the load space contributes to the difference.
+
+Unit loads at single nodes, the columns of the operator, are outside the load kinds seen in training by L and N, and they are reported separately. Queried directly, N has about twice the error of L (0.125 / 0.114 against 0.064 / 0.057). The fitted operator is much worse there (0.37 / 0.39), which is a property of the fit: the matrix of fitting loads is rank-deficient for 74 of 100 development girders in each group, and unit loads lie only partly in the space of the fitting loads. L returns all columns from one batched forward pass and needs no fitting loads.
+
+The first set of fitting loads is drawn from three load kinds (axle groups, patches and full-deck loads) and does not span every loadable node of the wider frames. To test whether this is the reason for the gap, the fit was repeated (\cref{fig:operator}d) at the same number of model queries with two other sets, under the rule already used for the first fit. With fitting loads drawn from the full training mixture, which contains one-sided, offset and single-line loads, the matrix of fitting loads is rank-deficient for only 10 / 12 of the 300 frames; with one unit load at every loadable node added, it has full rank for every frame. The unit-load error of the fitted operator then falls from 0.37 / 0.39 to 0.17 / 0.16 and to 0.11 / 0.10, below that of N queried directly but still 1.7 times that of L. The envelope error of the fitted operator does not change (0.054 / 0.042 and 0.055 / 0.042, that is, 1.4 to 1.5 times L in all three cases), nor do the force errors on the three load sets above. The full-rank fit improves the estimation of individual influence coefficients while leaving the envelope and case-by-case accuracy advantage of L largely unchanged. The observed difference therefore persists under all three fitting-load choices.
+
+To complement the finite set of test loads, we compute a normalised spectral-norm operator error for each frame (\cref{fig:operator}c). Let $\mathbf{Q}$ be an orthonormal basis of the load space spanned by the fitting loads, and let $\mathbf{W}$ divide each force component of a main member by its resistance in \cref{eq:util} ($f_y A$ for the axial force, $f_y W_y$ and $f_y W_z$ for the bending moments; torsion is left out). With $\sigma_{\max}$ the largest singular value,
+\begin{equation}
+  r_{\max} = \frac{\sigma_{\max}\!\left(\mathbf{W}\,(\hat{\mathbf{H}}-\mathbf{H})\,\mathbf{Q}\right)}{\sigma_{\max}\!\left(\mathbf{W}\,\mathbf{H}\,\mathbf{Q}\right)}
+  \label{eq:rmax}
+\end{equation}
+is the largest scaled force error over all signed load combinations of unit norm in this space, relative to the largest scaled FE response over the same space; the two maxima may be attained by different loads, so $r_{\max}$ is not the largest relative error of an individual load case. The maximising load is a signed combination of nodal loads and does not correspond to a vehicle position. Its P90 is 0.050 / 0.037 for L and 0.087 / 0.082 for the operator fitted to N, a factor of 1.7 / 2.2, with non-overlapping seed ranges; paired by seed, L has the smaller value in 97\% to 99\% of the frames. For the operators fitted to the penalised models the same measure is 0.082 / 0.074 ($\lambda = 0.1$) and 0.087 / 0.076 ($\lambda = 10$), that is, equal to or up to 10\% below that of the operator fitted to N, and still 1.6 to 2.1 times that of L. Together, these results show that the accuracy advantage extends to the response relation itself, within the evaluated load spaces, as well as to the engineering envelope.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/v8_operator.pdf}
+\caption{Development frames 100--199 (exploratory). (a, b) Member-force error against FE (P90 over frames of the per-frame median over load cases), for three sets of loads not used in the linear fit, in the order dead plus live load, mixed training kinds, single axle on one side. Lines are means of three seeds, bands the seed range; the boxed numbers are the ratio of the member-force error of the operator fitted to N to that of the operator of L. (c) Normalised spectral-norm operator error over the fitting-load subspace (\cref{eq:rmax}), using signed unit-norm load combinations: operator of L against operator fitted to N, one point per frame (seed 0; the table in \ref{app:values} gives means of three seeds); in the shaded region the error of L is the smaller one. (d) Operator fitted to N with three sets of fitting loads at the same number of model queries: its member-force error on unit loads and its P90 envelope error, with the corresponding values of L as horizontal lines (means of three seeds; logarithmic axis).}
+\label{fig:operator}
+\end{figure}
+
+\subsection{The contribution of structure-conditioned operator construction}
+\label{sec:res_construction}
+
+% rank: sealed secondary
+Once load linearity is guaranteed, the structure-conditioned operator still needs to represent how forces are transmitted through the frame. Two prespecified alternative linear constructions provide a comparison: U, a force network that is queried with unit loads and whose responses are superposed, and G, a global low-rank operator. On the sealed test their errors are 0.090 / 0.068 and 0.145 / 0.123, which is 2.3 to 4.4 times the error of L; both are also less accurate than the nonlinear twin N (\cref{fig:construction}; exact values in \cref{tab:construction}, \ref{app:values}). Jft, the unit-load model fine-tuned on combined loads on its own schedule, reaches 0.141 / 0.103.
+
+Exact load linearity specifies how loads combine, while operator construction determines how the response coefficients depend on the structural graph. The capacity-matched ablations quantify the contribution of the two propagation paths within L. Removing the global exchange raises the error to 0.119 / 0.124 and removing the local mixing to 0.072 / 0.060, that is, to 1.9 to 4.4 times the error of the full model at an unchanged number of parameters; both reduced models remain exactly linear. Within the proposed architecture, both local mixing and global exchange thus improve accuracy relative to the capacity-matched path ablations.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/v6_construction.pdf}
+\caption{Sealed test, 150 epochs: P90 envelope error of L, its nonlinear twin N, the other load-linear models, the graph Transformer T, the direct force network F and the two reduced versions of L. Squares are models that are exactly linear in the load, circles models that are not. Large markers are means of three seeds, small markers the individual seeds; the vertical line and the shaded area mark the level of L; the numbers give the mean and its ratio to L. All models except Jft were trained at the same budget of 150 epochs; Jft has its own schedule (a 36-epoch fine-tune of the 75-epoch U).}
+\label{fig:construction}
+\end{figure}
+
+The alternative linear constructions provide further evidence that the choice of representation matters within the load-linear class. G, U and Jft differ from L in several respects, including operator rank, supervision or training schedule, so their results compare complete constructions; the path ablations provide the more targeted architectural evidence. Two additional reference implementations are reported for context: the load-as-feature graph Transformer T reaches 0.094 / 0.080, and an adaptation of the architecture of \citet{vo2026_attentionbased_graph_neural}, trained after the freeze and evaluated on development frames, has about twice the error of N (\cref{tab:derived}). The direct force network F, the network of U trained on combined loads with the load as a node input, reaches 0.109 / 0.093 (\cref{tab:sealed_all}). The ratios are ratios of the aggregate P90 errors and do not hold frame by frame. The implementation details and training schedules are given in \ref{app:construction}.
+
+\subsection{Implications for engineering assessment}
+\label{sec:res_decision}
+
+% rank: sealed secondary
+The operator and envelope errors matter to engineering use through the members and threshold outcomes they identify. We therefore evaluate governing-member misses, under-estimation of the frame maximum and nominal threshold flips using the frozen predictions (\cref{tab:decision}). Under the sweep envelope, the governing member is missed beyond a tolerance of 1\% of the FE frame maximum about half as often by L as by N; the paired difference is $-4.8$ [$-6.4$, $-3.3$] / $-5.2$ [$-6.8$, $-3.7$] percentage points. The miss rate was a prespecified secondary measure; its paired interval was computed after the test was opened and excludes zero in both regimes. The maximum utilisation of a frame is under-estimated by more than 5\% in almost no frame by L and in 1.6\% / 0.5\% of the frames by N, and by more than 10\% in none.
+
+\begin{table}[!tbp]
+\centering
+\caption{Sealed test, 150 epochs, mean of three seeds: decision-level measures for L and N as shares of the 600 test frames per section regime (het.: heterogeneous; hom.: homogeneous). Differences are L minus N in percentage points with 95\% bootstrap intervals over test geometries, computed after the test was opened from the frozen prediction files; per-seed counts are given in \cref{tab:decision_ci}.}
+\label{tab:decision}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}p{0.34\linewidth}lccc@{}}
+\toprule
+Measure & Sections & L & N & Difference (95\% CI) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Sweep envelope}} \\
+Governing member missed beyond 1\% & het. & 3.3\% & 8.1\% & $-4.8$ [$-6.4$, $-3.3$] \\
+ & hom. & 4.0\% & 9.2\% & $-5.2$ [$-6.8$, $-3.7$] \\
+Frame maximum under-estimated by more than 5\% & het. & 0.1\% & 1.6\% & $-1.5$ [$-2.2$, $-0.9$] \\
+ & hom. & 0.0\% & 0.5\% & $-0.5$ [$-0.9$, $-0.2$] \\
+\multicolumn{5}{@{}l}{\emph{HL-93 Strength~I, nominal limit of one}} \\
+Pass--fail outcome flipped & het. & 7.2\% & 9.3\% & -- \\
+ & hom. & 3.3\% & 4.8\% & -- \\
+Outcome flipped to the unsafe side & het. & 1.8\% & 3.2\% & -- \\
+ & hom. & 1.2\% & 2.8\% & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+For the HL-93 Strength~I cases, a check flip is counted when the FE and the predicted maximum utilisation of a frame lie on different sides of one, and an unsafe flip when the FE maximum exceeds one and the predicted maximum does not. The utilisation of \cref{eq:util} has no resistance factors and no stability reduction, so one is a nominal limit. Most frames lie close to the nominal limit by construction of the sizing rule: 523 / 498 of the 600 frames have an FE maximum within 0.10 of one (the near-limit subset), and among these L still flips the outcome in 8.2\% / 4.0\%. An error of one or two percent of utilisation is enough to change the outcome for a frame at 0.98 to 1.02 of the nominal limit. The near-limit cases therefore identify where a conventional member check remains essential.
+
+% rank: exploratory
+\Cref{fig:cases,fig:cases_N} show where the errors sit on the bridges, for six development frames chosen by the rule already used in \cref{fig:primary}: in each family, the frame with the largest endpoint error of L and the frame with the largest endpoint error of N (seed 0, frames 100--199). In all six frames both models reproduce the pattern of the FE envelope, and the largest error is confined to one or a few members. On the worst frames of N, its endpoint error is 0.205, 0.059 and 0.097 (arch, girder, Vierendeel), against 0.059, 0.024 and 0.019 for L on the same frames. On the worst frames of L, its error is 0.095, 0.035 and 0.048, against 0.065, 0.036 and 0.056 for N: the worst case of L is smaller than the worst case of N in every family, but on the arch frame that is worst for L, N is the more accurate of the two. These selected cases complement the aggregate decision measures by showing where the remaining errors occur and where the improvement is most relevant to member assessment.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/v7_cases_L.pdf}
+\caption{Development frames with heterogeneous sections (exploratory, seed 0) with the largest endpoint error of L among frames 100--199, one per bridge family: utilisation envelope of every main member over the 40 positions of the live-load sweep. Columns: FE reference, prediction and absolute error of L, prediction and absolute error of N. Envelope colours are scaled to the largest FE value of the frame, error colours to the largest error of the row, so colours should be compared between models within a row. Circles mark the FE governing member; triangles mark the member at which the endpoint error of each model is attained. Thin grey lines are transverse members, which are not scored. Oblique projection.}
+\label{fig:cases}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/v7_cases_N.pdf}
+\caption{Development frames with heterogeneous sections (exploratory, seed 0) with the largest endpoint error of N among frames 100--199, one per bridge family: utilisation envelope of every main member over the 40 positions of the live-load sweep. Columns: FE reference, prediction and absolute error of L, prediction and absolute error of N. Envelope colours are scaled to the largest FE value of the frame, error colours to the largest error of the row, so colours should be compared between models within a row. Circles mark the FE governing member; triangles mark the member at which the endpoint error of each model is attained. Thin grey lines are transverse members, which are not scored. Oblique projection.}
+\label{fig:cases_N}
+\end{figure}
+
+\subsection{Limits under unseen structural configurations}
+\label{sec:res_structure}
+
+The structural-variation tests distinguish the encoded rule from the learned coefficients: the load-combination rule holds for every linear-elastic frame, whereas the operator coefficients depend on the structure and are learned from data. We examine this distinction using two structural variations absent from the original training generator and an extended-data retraining experiment (exploratory analyses; \cref{tab:extended,fig:structure}).
+
+First, removing deck-plane bracing that carries zero force under vertical load leaves the FE solution unchanged, yet increases the P90 envelope error of L on development girders from 0.03 / 0.02 to 0.25--0.51 across seeds (and that of N from 0.04 / 0.03 to 0.57--0.92). Second, stretching the span coordinate piecewise-linearly to a span ratio of 1.3 (retaining topology and sections, with FE recomputed) raises the error of L from 0.026 / 0.020 at equal spans to 0.25 / 0.24, with lengthened spans systematically under-estimated; N degrades similarly. Both variations co-occur in an independently specified structure, the three-span steel girder bridge of FHWA design example~2 \citep{fhwa2019_manual_refined_analysis}. Evaluated once with the frozen models, L yields errors of 0.24--0.45 across seeds (falling to about 0.1 when bracing is added to the graph), while N exceeds 1.0.
+
+\begin{table}[!tbp]
+\centering
+\caption{Exploratory structural-variation and extended-data results on girder frames (P90 envelope error, mean of three seeds, heterogeneous / homogeneous sections; ranges across seeds where a range is given). Lx and Nx replace half of the girder training frames with unequal-span, variable-panel and optionally braced frames at unchanged dataset size and training budget. Last column: reduction of the error of Lx relative to Nx, $(\mathrm{Nx}-\mathrm{Lx})/\mathrm{Nx}$, from unrounded values. Frame counts are base geometries, each evaluated in both section regimes.}
+\label{tab:extended}
+\footnotesize
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Evaluation setting & L & Lx & Nx & Lx error reduction relative to Nx \\
+\midrule
+Original dev.\ girders, bracing removed & 0.25--0.51 & 0.026 / 0.020 & 0.044 / 0.034 & 40\% / 41\% \\
+Original dev.\ girders, span ratio 1.3 & 0.25 / 0.24 & 0.041 / 0.038 & 0.060 / 0.057 & 31\% / 34\% \\
+Extended dev.\ girders (200 base geometries) & -- & 0.038 / 0.030 & 0.057 / 0.053 & 34\% / 44\% \\
+FHWA example~2 (single bridge) & 0.24--0.45 & 0.03--0.05 & -- & -- \\
+Held-out extended girders (300 base geometries)$^{a}$ & -- & 0.033 / 0.029 & 0.054 / 0.051 & 39\% / 43\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\smallskip
+{\footnotesize $^{a}$ Evaluated once under a prespecified rule on 300 unseen girder base geometries of the extended generator, each in both section regimes. On the original distribution, Lx has a 5\% higher error than L.}
+\end{table}
+
+To test whether data coverage resolves these failures without altering the architecture, we retrained both twins (Lx and Nx) after replacing half of the girder training frames with structures having unequal spans, varying panel lengths and bracing included with probability 0.5, keeping dataset size and training settings fixed. As summarised in \cref{tab:extended}, Lx eliminates the bracing-removal failure (0.026 / 0.020), cuts the span-ratio-1.3 error roughly sixfold (0.041 / 0.038, though the error still grows by 1.6$\times$ / 2.0$\times$ from ratio 1.0 to 1.3), and reduces the error on the FHWA example to 0.03--0.05, at the cost of a 5\% error increase on the original distribution. The load-linear advantage is retained under broader structural diversity: Lx has a 31\%--44\% lower error than Nx across the three exploratory tests. On 300 previously unseen extended-generator girder base geometries evaluated once under a prespecified rule, Lx achieves 0.033 / 0.029 against 0.054 / 0.051 for Nx (a 39\% / 43\% reduction), with non-overlapping seed ranges in both section regimes. The same holds in each of 18 subgroups: for each section regime, the whole set, two bracing classes, three classes of panel-length ratio and three span counts.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/v6_structure.pdf}
+\caption{Development girders (exploratory). (a, b) P90 envelope error against the span ratio for L and N trained on the original data and on the extended data; lines are means of three seeds, bands the seed range. (c) Error with the stored structure (vertical bar) and after removal of force-free bracing (arrow head) for the same four models; the upper arrow of each pair is for heterogeneous, the lower for homogeneous sections; small markers are seeds and the numbers are the factor of increase. All error axes are logarithmic.}
+\label{fig:structure}
+\end{figure}
+
+Exact superposition is retained under these structural changes (\cref{fig:structure}), while the prediction errors increase when the original training distribution does not cover the new configurations. Broadening structural coverage reduces these errors and retains the advantage of the load-linear model over its matched nonlinear counterpart; accuracy on unseen structural configurations therefore has to be assessed against the reference.

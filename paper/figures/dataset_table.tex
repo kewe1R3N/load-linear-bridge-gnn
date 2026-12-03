@@ -1,0 +1,19 @@
+% Sources: Sections 3.2 and Appendix A of this paper; eaai_v2/protocol/ENDPOINTS_v2.md (Sect. 1--2);
+% pilot_L/RESULTS_ALL_20261120.md (Sect. 1). No data file was opened.
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Tied arch & Multi-girder grillage & Vierendeel frame \\
+\midrule
+Main members (scored) & two parabolic box ribs, box ties, vertical hangers & welded I girders & box chords, posts, end posts \\
+Transverse members (not scored) & cross beams, end cross beams, rib struts, portals & diaphragms & floor beams, struts, portals \\
+Varies between structures & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.74\linewidth}}{base geometry (never shared between splits); member sections, sized per structure; section regime, homogeneous (one section per member role, per zone for girders) or heterogeneous (sections scatter from member to member), paired by seed} \\
+Family-specific variation & span 60--150\,m; 8--20 panels; rise-to-span ratio 0.14--0.20; 2--4 lanes & one to three continuous spans & span 40--100\,m; 6--16 panels; depth from span/10 to span/7, within 3.5--15\,m; 2--3 lanes \\
+Sizing criteria (HL-93 Strength I) & strength, live-load deflection, elastic stability & strength, live-load deflection & strength, live-load deflection, elastic stability \\
+\midrule
+Training structures & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.74\linewidth}}{1,500 per family and regime; models are trained on the heterogeneous versions, each with three section-resampled copies} \\
+Development structures per regime & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.74\linewidth}}{400 per family (1,200 per regime): 0--99 checkpoint-selection subset; 100--399 analysis subset (900 per regime); 100--199 influence-line subset} \\
+Sealed test structures per regime & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.74\linewidth}}{200 per family (600 per regime), opened once after the protocol was frozen} \\
+\midrule
+Evaluation load cases (every family, edited state) & \multicolumn{3}{>{\raggedright\arraybackslash}p{0.74\linewidth}}{primary two-sided live-load sweep, 40 placements: uniform patch of one fifth of the span at 20 positions and a pair of equal axle loads one mean panel length apart at 20 positions, all deck lines loaded equally; 10 random cases (full deck, 3 patches, 3 axle groups, 3 dead plus live patch); 20 one-sided and offset patches; up to 12 HL-93 truck, tandem and lane placements with dead load at each of the service and Strength I levels (evaluation only)} \\
+\bottomrule
+\end{tabularx}

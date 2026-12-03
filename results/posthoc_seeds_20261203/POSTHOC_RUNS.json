@@ -1,0 +1,47 @@
+{
+ "note": "POST HOC extra seeds on the sealed final test (new file, 2026-12-03; no existing file is edited).\n\nReviewer request (seed variability): L and N at 150 epochs, seeds 3 and 4, trained after the sealed test was opened with the\nfrozen recipe unchanged (lr 3e-4, R2, ds2, checkpoint selected by the unchanged eaai2_validate_L rule on development data).\nThese runs are NOT in FREEZE_v2.json. Every number produced here is post hoc and is reported as such; the sealed conclusions\n(seeds 0-2, final_v2/) are not replaced.\n\nHow: eaai2_final_L.py is imported and run unchanged, after three in-process changes:\n  * the run list = the six frozen L_e150 / N_e150 runs of FREEZE_v2.json (seeds 0-2; SHA-256 re-checked by require_freeze) plus\n    the four post hoc runs listed in POSTHOC (selection SHA-256 recomputed on disk by eaai2_posttrain_L.selection);\n  * eaai2_freeze_L.gate accepts a checkpoint that is either frozen or one of the four post hoc checkpoints (nothing else);\n  * output = eaai_v2/results/sealed/posthoc_20261203/ (sealed marker kept); the frozen seeds' test predictions are reused by\n    symbolic links to final_v2/pred_test (their checkpoint SHA-256 is asserted by eaai2_final_L as usual).\n\n  python code/eaai2_posthoc_seeds_L.py predict --device cuda ; ... tables ; stats ; decision\n",
+ "posthoc_runs": [
+  {
+   "run": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/L_R2_e150_lr0.0003_s3",
+   "posthoc": true,
+   "selected": {
+    "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/L_R2_e150_lr0.0003_s3/ckpt_LOADLIN_pct100_step168750.pt",
+    "sha256_on_disk": "d20c3f64afa3e5ee625dab85ac2fb9f8e24c411096922249a2037c5edd431802"
+   }
+  },
+  {
+   "run": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/L_R2_e150_lr0.0003_s4",
+   "posthoc": true,
+   "selected": {
+    "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/L_R2_e150_lr0.0003_s4/ckpt_LOADLIN_pct100_step168750.pt",
+    "sha256_on_disk": "48a788d2716f9c8fb7a80561b1972400a219b3aa0bd4a0c08d5f4b0a7be55fc8"
+   }
+  },
+  {
+   "run": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/N_R2_e150_lr0.0003_s3",
+   "posthoc": true,
+   "selected": {
+    "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/N_R2_e150_lr0.0003_s3/ckpt_LOADNL_pct100_step168750.pt",
+    "sha256_on_disk": "6f1d7320bbf9c087ec150b1cd0103a33826b48eada80be43d494ea235a63f488"
+   }
+  },
+  {
+   "run": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/N_R2_e150_lr0.0003_s4",
+   "posthoc": true,
+   "selected": {
+    "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints_r/N_R2_e150_lr0.0003_s4/ckpt_LOADNL_pct100_step168750.pt",
+    "sha256_on_disk": "236965ebdbbf4cc542698d1868b647c001fdf1abac66f740750030e2ef61d5ad"
+   }
+  }
+ ],
+ "frozen_runs": [
+  "L_R2_e150_lr0.0003_s0",
+  "L_R2_e150_lr0.0003_s1",
+  "L_R2_e150_lr0.0003_s2",
+  "N_R2_e150_lr0.0003_s0",
+  "N_R2_e150_lr0.0003_s1",
+  "N_R2_e150_lr0.0003_s2"
+ ],
+ "freeze_sha256": "b1081fe2354e9cf5ae0b48a0f0f060c4753324f17d7c79d1972898e598c752cb",
+ "time": "2026-12-03T12:19:03+0900"
+}

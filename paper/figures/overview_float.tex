@@ -1,0 +1,6 @@
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/overview_v6.pdf}
+  \caption{Overview. (a)~How the load enters the network. In the nonlinear twin N, the load state passes through nonlinear layers (a bias and an activation after the lift and after every round), so the prediction for two loads is not guaranteed to be the sum of the predictions for each. In the proposed model L, superposition is written into the parameterisation: a network that reads only the frame produces the coefficients of the operator $H_\phi(\theta)$ (local mixing and global exchange), and the load is only multiplied by it, so superposition holds exactly and one operator serves every load of the frame. Left and right of the framed panel: the common input and outputs; all outputs are scored against the finite-element solution. (b)~N, N with the penalty term, N with a linear operator fitted after training, and L, each with its envelope-level superposition discrepancy and its envelope error relative to L; all values are from development frames (\cref{sec:res_placement}).}
+  \label{fig:overview}
+\end{figure}

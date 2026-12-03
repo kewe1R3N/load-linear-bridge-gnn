@@ -1,0 +1,34 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Separating superposition consistency from predictive accuracy}
+\label{sec:disc_placement}
+
+The primary comparison establishes an engineering benefit from encoding the known load action directly in the model. With the structural encoder and propagation backbone matched, the load-linear parameterisation lowers the envelope error by approximately one third on held-out geometries. The gain extends to HL-93 load patterns excluded from response-supervised training and to governing-member identification. The result concerns the accuracy of a multi-load response relation as well as its compliance with the specified superposition rule.
+
+The follow-up diagnostics distinguish these outcomes. The training penalty reduces the measured envelope-level superposition discrepancy, and a post-training fit provides an exactly linear response map. Direct parameterisation nevertheless retains a substantial accuracy advantage. Case-level force errors and the normalised spectral-norm operator error show that this advantage extends beyond the envelope metric. Previous constraint-enforcement studies likewise report outcomes that depend on the physical relation and its implementation \citep{beucler2021_enforcing_analytic_constraints,harder2022_hardconstrained_deep_learning,chen2024_physicsinformed_hard_linear}. Here, the contribution is a controlled connection between a specific load-linear representation, the learned member-force operator and its engineering consequences. This provides an empirical design result with a measured benefit and a documented scope.
+
+\subsection{The role of structure-conditioned operator construction}
+\label{sec:disc_mechanism}
+
+Direct parameterisation ties every load query for a frame to the same linear response operator. A combined-load observation supervises a weighted combination of its columns (\cref{fig:mechanism}d), while the GNN learns how these coefficients vary across structural graphs. The nonlinear twin also shares learned parameters across queries, but it can represent a more general dependence on load. Fitting its predictions after training restricts that dependence to a linear map while retaining discrepancies between the fitted map and the FE reference. This offers an interpretation of the observed difference; the comparisons assess the parameterisation as a whole, including its approximation and optimisation effects.
+
+The construction controls show that the representation of structural dependence also matters within the load-linear class. The complete local--global architecture gives lower error than either capacity-matched path ablation and the alternative linear constructions considered here. Local mixing represents interactions between connected nodes, while global exchange makes the load state of distant nodes available within each propagation round. The ablations identify the contribution of both mechanisms to this architecture.
+
+\subsection{Implications for the design of engineering AI surrogates}
+\label{sec:disc_implications}
+
+The results support three practical considerations. First, distinguish dependencies already fixed by mechanics from those that the surrogate must approximate. Here, a known linear load action is represented explicitly while nonlinear modelling remains available for the structural dependence. Individual sampled load--response observations supervise a response relation shared across the multiple queries required for engineering assessment.
+
+Second, evaluate the implementation of a physical prior using both consistency and reference accuracy. Reducing a constraint-related discrepancy is one outcome; the accuracy of the resulting member-force operator and envelope is another. The direct, penalty-based and post-training constructions show why both quantities are relevant when selecting a multi-load surrogate.
+
+Third, connect prediction errors to engineering outcomes and evaluate structural changes separately. The four levels used here cover envelope accuracy, superposition consistency, force-operator accuracy and decision measures. Governing-member misses and unsafe nominal-threshold flips make the consequences of response errors visible, while the remaining near-limit flips identify cases requiring conventional member assessment. The same load-linear form can be retained when structural coverage is broadened, with accuracy on the added configurations assessed from the resulting predictions.
+
+\subsection{Scope, limitations and future opportunities}
+\label{sec:disc_structure}\label{sec:disc_scope}
+
+The structural-variation tests illustrate the role of the learned coefficients. Removing force-free bracing or introducing unequal spans degrades both original models. Extending training coverage at unchanged dataset size and architecture recovers much of the accuracy, and Lx retains a 39\% / 43\% error reduction against Nx on the held-out extended-generator evaluation, although a residual sensitivity to the span ratio remains. The FHWA bridge \citep{fhwa2019_manual_refined_analysis} informed this extension and therefore serves as a diagnostic case, not as independent external validation. An independently specified bridge unused in development is the next validation step.
+
+The present evidence concerns first-order linear-elastic frames from three parametric families under vertical deck loads. The confidence intervals describe geometry-level variation conditional on the three trained seeds, and the primary comparison uses a fixed 150-epoch budget (\ref{app:e300}). The additional training schedules, penalties, fitting procedures and structural variations provide complementary evidence within their stated settings. The primary envelope comparison uses the prescribed 40-position sweep. On development frames, refining it to 320 placements preserves the relative model advantage (\ref{app:checks}).
+
+Computational value must also be assessed at the scale of application. Both FE and the surrogate can reuse work across placements: FE reuses one factorisation or the exact influence coefficients, and L reuses its extracted operator. On the measured 60-frame set (median 44 nodes and 103 members), factorised FE on a single CPU thread takes 3.3\,ms per frame for the 40-placement sweep, and L on a GPU takes about 9.5\,ms (\ref{app:checks}). The present testbed establishes an accuracy improvement over the matched neural surrogate, while factorised FE remains faster for these frames. Larger linear models provide a next setting in which to assess operator-construction cost, repeated-query cost and prediction accuracy together.

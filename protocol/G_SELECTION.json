@@ -1,0 +1,35 @@
+{
+ "chosen": "G_R2_e75_lr0.0003_sqrt_rin_s0",
+ "lr": "0.0003",
+ "g_moment": "sqrt_rin",
+ "candidates": [
+  {
+   "run_id": "G_R2_e75_lr0.0003_sqrt_rin_s0",
+   "lr": "0.0003",
+   "g_moment": "sqrt_rin",
+   "val": 0.1712513341592129,
+   "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints/G_R2_e75_lr0.0003_sqrt_rin_s0/ckpt_NGO_pct090_step75938.pt"
+  },
+  {
+   "run_id": "G_R2_e75_lr0.0003_lumped_s0",
+   "lr": "0.0003",
+   "g_moment": "lumped",
+   "val": 0.17680351536750166,
+   "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints/G_R2_e75_lr0.0003_lumped_s0/ckpt_NGO_pct100_step84375.pt"
+  },
+  {
+   "run_id": "G_R2_e75_lr0.001_sqrt_rin_s0",
+   "lr": "0.001",
+   "g_moment": "sqrt_rin",
+   "val": 0.21993520789884607,
+   "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints/G_R2_e75_lr0.001_sqrt_rin_s0/ckpt_NGO_pct100_step84375.pt"
+  },
+  {
+   "run_id": "G_R2_e75_lr0.001_lumped_s0",
+   "lr": "0.001",
+   "g_moment": "lumped",
+   "val": 0.8731983716437394,
+   "ckpt": "/home/kewei/code/y2r_K_package_light_20261109/eqproj-ideas/y2r/eaai_v2/checkpoints/G_R2_e75_lr0.001_lumped_s0/ckpt_NGO_pct010_step8438.pt"
+  }
+ ]
+}

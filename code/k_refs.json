@@ -1,0 +1,68 @@
+{
+ "rule": "median over all beams of all 1500 X truss_train files; L = |pos_j - pos_i|",
+ "refs": {
+  "vierendeel": {
+   "names": [
+    "EA/L",
+    "12EIy/L^3",
+    "12EIz/L^3",
+    "GJ/L",
+    "EIy/L",
+    "EIz/L"
+   ],
+   "median": [
+    1136979828.860156,
+    1123329.6520465398,
+    1123329.6520465398,
+    4160360.710296434,
+    10816937.969138224,
+    10816937.969138224
+   ],
+   "n_beams": 108088,
+   "n_files": 1500,
+   "source": "/home/kewei/FEA/sprint_x_vierendeel_het/truss_train"
+  },
+  "arch": {
+   "names": [
+    "EA/L",
+    "12EIy/L^3",
+    "12EIz/L^3",
+    "GJ/L",
+    "EIy/L",
+    "EIz/L"
+   ],
+   "median": [
+    1760426954.7208982,
+    2407729.8231712608,
+    2407729.8231712608,
+    11133120.729095675,
+    28946115.0248229,
+    28946115.0248229
+   ],
+   "n_beams": 94476,
+   "n_files": 1500,
+   "source": "/home/kewei/FEA/sprint_x_arch_het/truss_train"
+  },
+  "girder": {
+   "names": [
+    "EA/L",
+    "12EIy/L^3",
+    "12EIz/L^3",
+    "GJ/L",
+    "EIy/L",
+    "EIz/L"
+   ],
+   "median": [
+    2020594677.605588,
+    7316146.907188027,
+    7316146.907188027,
+    12357381.010737156,
+    32129190.101511944,
+    32129190.101511944
+   ],
+   "n_beams": 104229,
+   "n_files": 1500,
+   "source": "/home/kewei/FEA/sprint_x_girder_het/truss_train"
+  }
+ }
+}

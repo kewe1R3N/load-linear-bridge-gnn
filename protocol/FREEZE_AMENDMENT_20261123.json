@@ -1,0 +1,36 @@
+{
+ "title": "Amendment recorded with the v2 freeze (decisions of the author, 2026-11-23, and deviations from the protocol drafted 2026-11-15)",
+ "source": "eaai_v2/protocol/FREEZE_PROPOSAL_20261122.md; author's reply in conversation 2026-11-23: follow the proposal's recommendations",
+ "decisions": {
+  "1_training_length": "Primary comparison: L(R2) vs N(R2) at 150 epochs, seeds 0/1/2 paired, P1 (het, 600 structures) and P2 (homog, 600 structures) reported separately. The same comparison at 75 epochs is reported next to it in the main table.",
+  "2_N_R0_150_seed1": "Not trained. The author gave no instruction to train it; no new training is started before the freeze. The comparison L(R0) vs N(R0) at 150 epochs is reported with the two paired seeds 0 and 2 and labelled as such; at 75 epochs it has three paired seeds.",
+  "3_decision_measures": "The decision-level measures of code/eaai2_decision_L.py (governing-member miss rates, signed error of the structure maximum utilisation, check flip at u = 1) are computed on the sealed final test set by the gated driver code/eaai2_final_L.py decision, for every frozen model. They were defined on development data (2026-11-20) and are reported as secondary.",
+  "4_models_predicted": "Every frozen run (80) is predicted on the sealed final test set, including F, Jscr, S, Snat and SD, which are reported in a supplementary table. The calibration set is predicted for the risk-evaluation models only: L, N, U, Jft, Lloc, Lglob, Lutil, G, F, S at both training lengths where they exist.",
+  "5_device": "CPU, 4 threads per process, for every sealed prediction. Development-set predictions were made on CPU except the 21 batch-1 runs (75-epoch L, N, U, Jft, Lloc, Lglob, Lutil, 3 seeds each), which were predicted on the GPU; the two devices differ at float32 round-off level."
+ },
+ "deviations_from_protocol": [
+  "The training length of the primary comparison (150 epochs) was chosen after development-set results at both lengths had been seen. ENDPOINTS_v2 section 8 requires both runs to be reported and does not name the primary one. Both lengths are therefore reported side by side.",
+  "Ten 150-epoch runs were not triggered by the extension rule (batch 4, approved 2026-11-20, recorded in APPROVAL_LOG.md before training): L s2, N s1, Lutil s0, Lloc s0 and s2, F s0 and s1, G s0 and s1, T s1.",
+  "T was extended from one seed to three seeds, and N with sampler R0 was added (batch 3, approved 2026-11-20).",
+  "150 epochs is a fixed budget, not convergence: 20 of the 32 150-epoch runs of the models reported in the paper (22 of 35 including F) still select their last checkpoint.",
+  "Risk-interval random numbers: eaai2_final_L.py creates np.random.default_rng(20261113) anew for every (model, seed), whereas the eaai2_risk_L.py command line shares one generator across the runs given in one call. Per run the two are identical to a single-run call of eaai2_risk_L.py."
+ ],
+ "secondary_comparisons_added_here": [
+  "N vs T",
+  "L(R0) vs N(R0)",
+  "150 vs 75 epochs of every model trained at both lengths"
+ ],
+ "development_only_analyses": [
+  "error-accumulation diagnostics (eaai2_accum_L.py)",
+  "influence-line diagnostics (eaai2_infl_L.py)",
+  "leave-one-family-out runs (6 runs, 113 epochs, 1 seed)",
+  "timing trials"
+ ],
+ "not_in_the_sealed_evaluation": [
+  "3 further G candidates of seed 0 (hyper-parameter selection by the validation rule, G_SELECTION.json)",
+  "6 leave-one-family-out runs",
+  "S3 (validation value 0.676, unusable; no development prediction)"
+ ],
+ "after_the_first_sealed_prediction": "No change to code, checkpoints, endpoints or calibration rules. Any later change is reported as a deviation. Results are reported whatever their sign, with the wording table of ENDPOINTS_v2 section 9.",
+ "risk_homogeneity": "Degree-1 homogeneity of every selected checkpoint in the risk evaluation was checked on 12 development structures (eaai_v2/checks/homog_selected_20261123.json, scale factors 0.37 and 2.9): L, N, F, G, Lloc, Lglob, Lutil at both lengths <= 5e-7 relative; U and Jft are linear by construction (superposition). S is NOT homogeneous (relative error up to 1.9): its risk numbers are computed and reported, but the load-scaling triage argument of RISK_PROTOCOL_v2 does not apply to S and the paper must say so."
+}

@@ -1,0 +1,7 @@
+Highlights
+
+• A graph surrogate learns structural dependence with exact load superposition.
+• Held-out envelope errors are 33–39% lower than those of a nonlinear twin.
+• Governing-member misses are approximately halved in the held-out test.
+• Operator diagnostics distinguish accuracy from superposition consistency.
+• Structural coverage improves accuracy while retaining exact superposition.
