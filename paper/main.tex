@@ -8,6 +8,8 @@
 \usepackage{tabularx}
 \setlength{\emergencystretch}{1.5em}
 \renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dblfloatpagefraction}{0.75}
+\usepackage{xr-hyper}
+\externaldocument[S-]{supplementary}
 \usepackage[hidelinks]{hyperref}
 \usepackage{adjustbox}
 \usepackage{placeins}
@@ -63,7 +65,7 @@ The authors declare that they have no known competing financial interests or per
 During the preparation of this work the authors used AI-assisted tools to draft and edit text. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
 
 \section*{Data availability}
-The source code (data generation, training, evaluation and figure scripts), the frozen evaluation protocol with its file hashes, the summary results of the sealed test and of the follow-up analyses, and the manuscript sources are openly available at \url{https://github.com/kewe1R3N/load-linear-bridge-gnn}. The generated bridge-frame datasets with their finite-element labels (about 5 GB) and the trained model checkpoints (about 15 GB) exceed the repository size limits and are available from the corresponding author on reasonable request.
+The source code (data generation, training, evaluation and figure scripts), the frozen evaluation protocol with its file hashes, the summary results of the sealed test and of the follow-up analyses, and the manuscript sources are available for review through an anonymised repository at \url{https://anonymous.4open.science/r/load-linear-bridge-gnn-eaai}; the public repository will be linked upon acceptance. The generated bridge-frame datasets with their finite-element labels (about 5 GB) and the trained model checkpoints (about 15 GB) exceed the repository size limits and are available from the authors on reasonable request.
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{references}

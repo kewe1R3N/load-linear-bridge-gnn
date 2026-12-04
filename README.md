@@ -20,7 +20,7 @@ homogeneous section regime).
 | `results/posthoc_20261125/` | Post hoc analyses on the sealed frames (linear fit to N, train/test independence). |
 | `results/posthoc_seeds_20261203/` | Post hoc seeds 3 and 4 of L and N on the sealed test. |
 | `results/development_notes/` | Plans and results of the exploratory development-set analyses (penalty, operator-level errors, structural variations, extended data). |
-| `paper/` | LaTeX sources, figures, highlights and the compiled PDFs (`main.pdf` with appendices, `main_noappendix.pdf`). Build with `latexmk -pdf main.tex`. Figure scripts are in `paper/figures/`; they read the project's result files. |
+| `paper/` | LaTeX sources, figures, highlights and the compiled PDFs (`main.pdf` with appendices, `supplementary.pdf` with Supplementary Material S1–S7, `main_noappendix.pdf`). Main paper and supplement reference each other: build with `latexmk -pdf main.tex`, `latexmk -pdf supplementary.tex`, then `latexmk -g -pdf main.tex`. Figure scripts are in `paper/figures/`; they read the project's result files. |
 
 ## Not included
 

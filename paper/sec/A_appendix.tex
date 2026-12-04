@@ -35,7 +35,7 @@ The load enters once, through a lift $\mathbf{h}_i^{0}=\mathbf{A}(\mathbf{t}_i)\
 \end{align}
 where $\mathbf{U}^{k}_{r}$, $\mathbf{V}^{k}_{r}$, $\mathbf{P}^{k}_{r}$ and $\mathbf{Q}^{k}_{r}$ are learned basis matrices (eight per term and round) and the scalar coefficients $a$, $b$, $c$, $d$ are functions of the trunks, that is, of the structure, only. The term $\mathbf{m}_i$ is the local edge mixing between neighbouring nodes and $\mathbf{z}_i$ a self term; the gather into $\mathbf{g}$ and the scatter back to every node form the global exchange, a linear virtual node gated by the structure. Each member $e=(i,j)$ is read out by a structure-dependent matrix applied to the end states, $\hat{\mathbf{s}}_e=\mathbf{R}(\mathbf{t}_{ij},\mathbf{t}_{ji})\,[\mathbf{h}_i;\mathbf{h}_j]$, and multiplied by $s_F$ (forces) or by $s_F$ times the reference length of the frame (moments) to return to physical units. Here $s_F$ is the largest nodal load magnitude of the case, with a small positive floor, so that a zero load gives zero forces; because the state is homogeneous of degree one in $\mathbf{f}/s_F$ and the output is multiplied by $s_F$, the result does not depend on the value of $s_F$, and \cref{eq:loadlin} holds for loads of either sign.
 
-The two paths are motivated by the form of the FE operator of \cref{eq:fe-operator}. Forces pass from one member to the next through the node they share, which the local mixing represents. The operator, however, contains the inverse of the stiffness matrix, which couples every loaded node with every member of the frame: a load in one span changes the forces in the others. Local mixing alone moves information by one member per round, and the longer frames have more panels along the span than there are rounds; the global exchange gives every node, in each round, access to a summary of the load state of the whole frame. The virtual node of the structure network has a different role: it distributes information about the structure, not about the load. Whether each path contributes is tested by the two reduced versions of L (\ref{app:construction}). The widths, the numbers of layers, rounds, channels and basis matrices were set before the protocol was frozen.
+The two paths are motivated by the form of the FE operator of \cref{eq:fe-operator}. Forces pass from one member to the next through the node they share, which the local mixing represents. The operator, however, contains the inverse of the stiffness matrix, which couples every loaded node with every member of the frame: a load in one span changes the forces in the others. Local mixing alone moves information by one member per round, and the longer frames have more panels along the span than there are rounds; the global exchange gives every node, in each round, access to a summary of the load state of the whole frame. The virtual node of the structure network has a different role: it distributes information about the structure, not about the load. Whether each path contributes is tested by the two reduced versions of L (\cref{app:ablations}). The widths, the numbers of layers, rounds, channels and basis matrices were set before the protocol was frozen.
 
 Once $\theta$ is given, every operation applied to $\mathbf{h}$ is a fixed linear map, and no bias or load-dependent normalisation acts on $\mathbf{h}$, so \cref{eq:loadlin} holds up to floating-point round-off, including sign changes and superposition. The load scale $s_F$ has a numerical floor of $10^{-9}$ in load units; for a zero load L returns exactly zero forces, while the positive homogeneity of the unrestricted predictors holds only for loads above this floor. In a live-load placement sweep, the structure branch runs once per frame, the columns of $\mathbf{H}_\phi$ (the predicted influence coefficients for unit nodal loads) can be formed once per structure by applying the load stream to the unit loads in one batch, and the same operator is reused at every placement. Operators that build in superposition have been proposed for continuum partial differential equations \citep{yoo2025_neural_greens_functions,tan2026_dgnet_discrete_green}; L transfers the idea to member forces of frames whose geometry, relative stiffness and supports change from sample to sample. Model L has 3,682,784 parameters.
 
@@ -51,30 +51,18 @@ For a frame with $n$ loadable deck nodes, $5n$ fitting loads are drawn from the 
 \subsection{Shared structure encoder}
 All graph models read the same structural inputs. Node inputs are the centred coordinates divided by the median member length $L_\mathrm{ref}$ and the support flags of the six degrees of freedom. Edge inputs are the member direction, the length ratio $L/L_\mathrm{ref}$, the logarithms of the axial, bending and torsional member stiffnesses relative to the median axial stiffness of the structure, and a truss flag. The graph also carries the three nodal force components; models that take the load as a node feature read them as $\mathbf{f}_i/s_F$, whereas the structure branch of L receives these load channels set to zero. All models divide the nodal loads by $s_F$ and predict forces in units of $s_F$ and moments in units of $s_F L_\mathrm{ref}$. Every model is therefore exactly invariant to a uniform scaling of the elastic modulus and scales exactly with a uniform scaling of the load: it is positively homogeneous of degree one in the load.
 
-\subsection{Load as input feature, T}
-T follows the GraphGPS layer design \citep{rampasek2022_recipe_general_powerful}, without positional or structural encodings: every layer runs a local message-passing block and a multi-head self-attention block over the nodes of the same structure in parallel, sums them and applies a feed-forward block. Its node inputs add $\mathbf{f}_i/s_F$ to the shared inputs, and its scaling and member read-out are those of the direct force network of U, so T is also positively homogeneous of degree one but not additive. Its width (216, five layers, eight heads) was chosen to match the capacity of L (3,682,969 parameters).
-
-\subsection{Unit-load superposition, U and Jft}
-Both use a direct message-passing force network of the same width as L that takes the load as a node input feature and decodes member forces from node embeddings through nonlinear layers. Model U was trained only on single downward unit nodal loads at random loadable deck nodes and at the nodes that carry dead load; at evaluation, its responses are superposed over the loaded nodes. Model Jft uses the same network and the same superposition route but is trained on combined loads from mixture R2, with the loss computed on the superposed prediction. It starts from the 75-epoch U model of the same seed and is fine-tuned for 36 epochs at a learning rate of $10^{-4}$, so its budget differs from that of the 150-epoch models. U and Jft have 3,652,941 parameters each. They thus share architecture and inference and differ in their training loads.
-
-\subsection{Direct force network, F}
-F uses the direct member-force network underlying U (3,652,941 parameters), but is trained and queried directly on combined loads. Loads enter as node input features and pass through the nonlinear layers, and inference does not superpose unit-load responses, so F is not linear in the load. It is trained with the member-force loss, the load mixture R2, the learning rate and the budgets of L (75 and 150 epochs, three seeds) and was part of the frozen protocol (sealed secondary). It provides a load-as-feature reference for the same force-prediction backbone.
-
-\subsection{Load-basis Green operator, G}
-The load enters only through one linear contraction, the load moments $\mathbf{d}=\sum_i \boldsymbol{\psi}_i\,\mathbf{f}_i/s_F$ against fixed tensor-product spline test functions $\boldsymbol{\psi}_i$ of the normalised nodal coordinates. G shares the structure encoder of L. A system network maps the structure embedding to a matrix $\mathbf{A}(\theta)$, and member trial functions $\boldsymbol{\Phi}_e$ computed from the member trunks give $\hat{\mathbf{s}}_e=\boldsymbol{\Phi}_e\,\mathbf{A}(\theta)\,\mathbf{d}/\sqrt{r_\mathrm{in}}$, with $r_\mathrm{in}$ the number of basis functions. G is exactly load-linear, its operator has bounded rank, and it has 3,729,800 parameters. Its learning rate and moment scaling were chosen among four seed-0 candidates by the same validation rule as the checkpoints, and the chosen setting was used for the remaining seeds.
-
-\subsection{Path ablations}
+\subsection{Path ablations}\label{app:ablations}
 L without global exchange removes the gather and scatter of the global exchange (local mixing and self term only), and L without local mixing removes the edge mixing $\mathbf{m}_i$ (self term and global exchange only). Because removing a path also removes parameters, a lower accuracy could reflect a smaller model rather than the missing path, so the remaining propagation terms received additional basis matrices until both ablations had exactly the parameter count of L. Everything else, including the encoder, trunks, lift, read-out and the initial values of the shared parts for a given seed, is identical to L. Their envelope errors are given in \cref{fig:construction}.
 
-\subsection{Models derived from published surrogates}
-In \cref{tab:derived}, the first block is exploratory (development frames 100--199, trained after the freeze) and the second block is from the sealed test. Two published graph surrogates were adapted to the present task as reference implementations under the training protocol of this study. The first follows the attention-based graph neural operator of \citet{vo2026_attentionbased_graph_neural}: its local kernel update and its global attention step were kept, and the inputs, the member read-out and the training recipe were replaced by those of this study, because the published model predicts nodal displacements for one fixed topology. It was trained at a width matched to the parameter count of L (three seeds) and at the published width (one seed), after the protocol was frozen. The second follows StructGNN \citep{chou2024_structgnn_efficient_graph} with the changes that the task forces; it was part of the frozen protocol. Their errors are listed in \cref{tab:derived}.
+\subsection{Comparison models}
+The comparison models T, U, Jft, F and G and the two adaptations of published surrogates are defined by how the load enters them in \cref{tab:models}. Their implementations, parameter counts and training schedules are given in Supplementary Section~\ref{S-supp:baselines}.
 
 \section{Training settings and training-load samplers}\label{app:samplers}
 
 \subsection{Training}
-The training split is grouped by base geometry, so that all frames derived from one base geometry fall in the same split. Each structure contributes itself and three section-resampled copies scaled by geometric similarity, giving 18,000 items per epoch. Each training item carries one sampled load case; the training-load mixtures below specify how loads are drawn case by case. The loss is a smooth-L1 term on member forces in units of $s_F$ plus an L1 term on the force error expressed in utilisation units (a capacity-weighted utilisation term), over all members. L was also trained with a utilisation-consistent weighting of the force term as a pre-declared secondary variant. Optimisation used AdamW (weight decay $10^{-4}$), a batch of 16, gradient-norm clipping at one, a cosine learning-rate schedule, a learning rate of $3\times10^{-4}$ and a fixed length of 75 or 150 epochs (300 epochs in the additional runs of \ref{app:e300}), except for Jft and G (\ref{app:models}); the cosine schedule decays to zero over the chosen length, so a 150-epoch run is a separate run from scratch and not a continuation of a 75-epoch run.
+The training split is grouped by base geometry, so that all frames derived from one base geometry fall in the same split. Each structure contributes itself and three section-resampled copies scaled by geometric similarity, giving 18,000 items per epoch. Each training item carries one sampled load case; the training-load mixtures below specify how loads are drawn case by case. The loss is a smooth-L1 term on member forces in units of $s_F$ plus an L1 term on the force error expressed in utilisation units (a capacity-weighted utilisation term), over all members. L was also trained with a utilisation-consistent weighting of the force term as a pre-declared secondary variant. Optimisation used AdamW (weight decay $10^{-4}$), a batch of 16, gradient-norm clipping at one, a cosine learning-rate schedule, a learning rate of $3\times10^{-4}$ and a fixed length of 75 or 150 epochs (300 epochs in the additional runs of Supplementary Section~\ref{S-supp:e300}), except for Jft and G (\ref{app:models}); the cosine schedule decays to zero over the chosen length, so a 150-epoch run is a separate run from scratch and not a continuation of a 75-epoch run.
 
-Checkpoints were stored after each tenth of the optimiser steps. One checkpoint per run was selected by the lowest validation value, defined as the mean of the primary endpoint over the homogeneous and heterogeneous selection structures (structures 0--99 of each family in the development set). All models were first trained from scratch for 75 epochs with seeds 0, 1 and 2. The 150-epoch runs are separate runs from scratch and were introduced in three steps: by the extension rule set in advance, by ten further runs added after the first development results so that every model has three seeds at 150 epochs, and by the choice of 150 epochs as the primary budget on development results, before the sealed test set was opened. Both budgets are reported (\cref{tab:primary,tab:sealed_all}). Most 150-epoch runs selected their last checkpoint. The comparison therefore uses 150 epochs as a fixed budget rather than as a convergence criterion. Jft keeps its fixed fine-tuning schedule from the 75-epoch U and has no 150-epoch counterpart.
+Checkpoints were stored after each tenth of the optimiser steps. One checkpoint per run was selected by the lowest validation value, defined as the mean of the primary endpoint over the homogeneous and heterogeneous selection structures (structures 0--99 of each family in the development set). All models were first trained from scratch for 75 epochs with seeds 0, 1 and 2. The 150-epoch runs are separate runs from scratch and were introduced in three steps: by the extension rule set in advance, by ten further runs added after the first development results so that every model has three seeds at 150 epochs, and by the choice of 150 epochs as the primary budget on development results, before the sealed test set was opened. Both budgets are reported (\cref{tab:primary} and Supplementary Table~\ref{S-tab:sealed_all}). Most 150-epoch runs selected their last checkpoint. The comparison therefore uses 150 epochs as a fixed budget rather than as a convergence criterion. Jft keeps its fixed fine-tuning schedule from the 75-epoch U and has no 150-epoch counterpart.
 
 \subsection{Training-load mixtures}
 Training loads were drawn case by case from one of three nested samplers (Table~\ref{tab:samplers}), with magnitudes scaled to each frame's design load (Section~\ref{sec:method-data}). R0 mixes the stored pattern of the structure (the original family load cases), full-deck loads, random patches, groups of one to three axles, the structure's own unfactored dead load alone and dead load plus a live patch. R1 adds one-sided and offset patches to R0, and R2 adds loads along single deck lines to R1.
@@ -94,8 +82,7 @@ Training loads were drawn case by case from one of three nested samplers (Table~
   \end{tabularx}
 \end{table}
 
-\subsection{Effect of the sampler and of the output weighting}
-On the sealed test at 150 epochs, L trained with R0 has a P90 envelope error of 0.0410 / 0.0336 (heterogeneous / homogeneous) and L trained with R1 of 0.0380 / 0.0293, against 0.0383 / 0.0281 with R2; the reduction of R2 against R0 is 6.8\% [2.6, 11.8] / 16.4\% [11.6, 20.3], and against R1 it is $-0.8$\% [$-5.2$, 4.1] / 4.1\% [0.2, 6.9]. The variant of L with utilisation-consistent weighting of the force term reaches 0.0373 / 0.0300. N was trained with R2 (three seeds) and with R0 (two seeds at 150 epochs), so only the R2 comparison of L and N is matched.
+The effect of the sampler and of the output weighting on the sealed test is given in Supplementary Section~\ref{S-supp:sampler}.
 
 \section{Evaluation measures and protocol}\label{app:eval}
 
@@ -130,265 +117,3 @@ is averaged over the three seeds; the relative reduction of L against N reported
 Copies derived from one base geometry share their layout and are therefore not independent; resampling them as a unit prevents the interval from being too narrow. The three per-seed results are listed with every mean. The protocol set no significance threshold and no multiplicity correction; the interval is reported as an estimate of uncertainty over test geometries. L versus U, Jft and G and the two ablations are secondary comparisons with the same metric and bootstrap.
 
 The protocol specifies the direction of the required comparisons: L must be below N on envelope P90 and governing-member misses, and below U, Jft and G on envelope P90.
-
-
-\section{Additional checks on the sealed test}\label{app:checks}
-
-\subsection{Independence of training and test frames}
-No test frame shares a generator seed or a geometry with a training frame. The distance of a test frame to the nearest training frame, in the standardised space of the generator parameters, has a median of 0.62 / 0.73 / 0.69 (girder / arch / Vierendeel), the same as the leave-one-out distances inside the training set (0.61 / 0.73 / 0.70). By quartile of that distance, from nearest to farthest, the reduction of L against N is 34, 27, 40 and 36\% (heterogeneous) and 35, 38, 43 and 35\% (homogeneous).
-
-\subsection{Resolution of the load sweep}
-On development frames, the envelope over the 40 prescribed positions differs from the envelope over 320 positions by a P90 of about 0.05 of the frame maximum. The errors of the models and the reduction of L against N (33\% to 36\%) do not depend on the resolution.
-
-\subsection{Timing reference}
-Times per frame were measured on 60 development frames (structures 100--109 of each family and regime, edited state; median 44 nodes, 103 members and 23 loadable deck nodes), with the FE model in float64 on one CPU thread and L (150 epochs, seed 0) in float32 on an RTX 5090 GPU, as the best of five repetitions after a warm-up. Both sides may reuse work across placements. FE with one sparse factorisation, all right-hand sides in one solve and vectorised member-force recovery needs 3.3\,ms for the 40 sweep placements; forming the exact influence coefficients once and superposing them needs 3.3\,ms for 40 and 4.6\,ms for 1,000 placements. L needs 9.5\,ms and 9.3\,ms: 4.1\,ms for the structure branch, 2.4\,ms for the load stream on the batch of unit loads that yields $\mathbf{H}_\phi(\theta)$ and 0.3\,ms for superposing the operator over all placements and forming the envelope; the remainder is data handling and host-side overhead. At these sizes the surrogates are not faster than linear FE with a reused factorisation.
-
-\section{Training for 300 epochs}\label{app:e300}
-
-The sealed comparison uses budgets of 75 and 150 epochs, and N closes part of the difference between them. To see whether this continues, L and N were trained from scratch for 300 epochs with three seeds each and otherwise unchanged settings, after the sealed test had been opened. The check is exploratory: the runs were scored on development frames 100--199 (300 frames per section group, not used for checkpoint selection), and the sealed test set was not used. The rule for reading the result was set before the runs: the advantage is said to persist if L is below N in both section groups and the ranges over seeds do not overlap.
-
-\Cref{tab:e300} gives the result. Both models improve by about a quarter between 150 and 300 epochs, and the reduction of L against N stays at about 35\%; the ranges over seeds do not overlap in either group. The least-squares operator fitted to the 300-epoch N has an error of 0.0412 / 0.0318, which is 1.45 / 1.49 times that of L (1.44 / 1.43 at 150 epochs). \Cref{fig:loss_e300} shows the training loss of the six runs. Under this schedule the loss of both models levels off before the end of the run, and that of L is below that of N throughout. The learning rate of the cosine schedule goes to zero at the end of a run, and all six runs selected their last checkpoint, at which the validation value was still falling slightly; the plateau therefore marks the end of this schedule and does not show that a longer schedule would bring no further gain.
-
-\begin{table}[t]
-\centering
-\caption{P90 envelope error of L and N after 150 and 300 epochs on development frames 100--199 (mean of three seeds; range over seeds in brackets).}
-\label{tab:e300}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llccc}
-\toprule
-Epochs & Sections & L & N & Reduction \\
-\midrule
-150 & heterogeneous & 0.0383 & 0.0582 & 34\% \\
-150 & homogeneous & 0.0287 & 0.0448 & 36\% \\
-300 & heterogeneous & 0.0284 [0.0273, 0.0296] & 0.0434 [0.0430, 0.0438] & 35\% \\
-300 & homogeneous & 0.0214 [0.0209, 0.0220] & 0.0327 [0.0322, 0.0334] & 35\% \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.9\linewidth]{figures/v8_loss_e300.pdf}
-\caption{Training loss of L and N in the 300-epoch runs. (a) Whole run, logarithmic axis, with the learning rate (dashed). (b) Last 100 epochs, linear axis. Thin lines: seeds; thick lines: mean.}
-\label{fig:loss_e300}
-\end{figure}
-
-\section{Full result tables}\label{app:tables}
-
-\Cref{tab:sealed_all} lists every model of the frozen protocol on the sealed test at both budgets, \cref{tab:sealed_ci} the paired differences of L and N with their intervals, and \cref{tab:derived} the models derived from published surrogates.
-
-\begin{table}[tbp]
-\centering
-\caption{P90 envelope error of every model on the sealed test at 75 and 150 epochs, and relative reduction of L against each model at 150 epochs with 95\% bootstrap interval.}
-\label{tab:sealed_all}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Model & 75 epochs & 150 epochs & Reduction by L, het. & Reduction by L, hom. \\
-\midrule
-L & 0.0541 / 0.0411 & 0.0383 / 0.0281 & -- & -- \\
-L, utilisation weighting & 0.0530 / 0.0402 & 0.0373 / 0.0300 & -- & -- \\
-L, sampler R1 & 0.0585 / 0.0445 & 0.0380 / 0.0293 & $-0.8$\% [$-5.2$, 4.1] & 4.1\% [0.2, 6.9] \\
-L, sampler R0 & 0.0602 / 0.0483 & 0.0410 / 0.0336 & 6.8\% [2.6, 11.8] & 16.4\% [11.6, 20.3] \\
-N & 0.1225 / 0.0780 & 0.0570 / 0.0462 & 32.9\% [30.2, 37.0] & 39.2\% [35.9, 41.9] \\
-N, sampler R0$^{a}$ & 0.1180 / 0.0758 & 0.0658 / 0.0508 & -- & -- \\
-T & 0.1108 / 0.0919 & 0.0944 / 0.0798 & 59.5\% [56.9, 62.0] & 64.8\% [62.9, 66.7] \\
-F & 0.1437 / 0.1240 & 0.1085 / 0.0932 & 64.7\% [62.8, 66.5] & 69.8\% [68.2, 70.9] \\
-U & 0.1316 / 0.1008 & 0.0896 / 0.0679 & 57.3\% [54.7, 60.0] & 58.7\% [56.2, 60.8] \\
-Jft$^{b}$ & -- & 0.1409 / 0.1034$^{b}$ & 72.8\% [71.3, 74.2] & 72.8\% [71.5, 73.9] \\
-G & 0.1882 / 0.1590 & 0.1452 / 0.1230 & 73.6\% [72.0, 75.1] & 77.2\% [76.0, 78.0] \\
-L without global exchange & 0.1231 / 0.1173 & 0.1190 / 0.1243 & 67.8\% [62.8, 72.7] & 77.4\% [72.6, 80.9] \\
-L without local mixing & 0.1001 / 0.0861 & 0.0722 / 0.0604 & 47.0\% [44.1, 49.4] & 53.5\% [51.6, 55.1] \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\smallskip
-{\footnotesize F: the direct force network of U trained on combined loads with the load as a node input. $^{a}$ two seeds at 150 epochs. $^{b}$ own schedule, not a 150-epoch run: the 75-epoch U model of the same seed fine-tuned for 36 epochs on combined loads at a learning rate of $10^{-4}$; the reduction is that of L at 150 epochs against it.}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\caption{Paired comparison of L and N on the sealed test at 150 epochs by endpoint, bridge family and secondary load endpoint, with 95\% bootstrap intervals and per-seed reductions.}
-\label{tab:sealed_ci}
-\scriptsize
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Endpoint & L & N & Difference (95\% CI) & Reduction (95\% CI) & Per seed (\%) \\
-\midrule
-\multicolumn{6}{@{}l}{Sweep envelope (primary endpoints P1, P2)} \\
-heterogeneous, all & 0.0383 & 0.0570 & $-0.0188$ [$-0.0221$, $-0.0170$] & 32.9\% [30.2, 37.0] & 36, 34, 29 \\
-homogeneous, all & 0.0281 & 0.0462 & $-0.0181$ [$-0.0206$, $-0.0159$] & 39.2\% [35.9, 41.9] & 42, 42, 33 \\
-\midrule
-\multicolumn{6}{@{}l}{Sweep envelope by family} \\
-heterogeneous, arch & 0.0510 & 0.0709 & $-0.0199$ [$-0.0247$, $-0.0158$] & 28.1\% [22.9, 33.8] & 28, 34, 22 \\
-heterogeneous, girder & 0.0267 & 0.0448 & $-0.0181$ [$-0.0216$, $-0.0130$] & 40.4\% [32.7, 45.0] & 47, 27, 45 \\
-heterogeneous, Vierendeel & 0.0288 & 0.0524 & $-0.0236$ [$-0.0268$, $-0.0206$] & 45.0\% [40.6, 48.4] & 49, 48, 36 \\
-homogeneous, arch & 0.0364 & 0.0578 & $-0.0214$ [$-0.0240$, $-0.0170$] & 37.0\% [30.9, 40.1] & 43, 39, 28 \\
-homogeneous, girder & 0.0204 & 0.0337 & $-0.0132$ [$-0.0169$, $-0.0115$] & 39.3\% [36.4, 44.7] & 49, 26, 39 \\
-homogeneous, Vierendeel & 0.0244 & 0.0396 & $-0.0153$ [$-0.0167$, $-0.0137$] & 38.5\% [34.5, 41.6] & 44, 44, 25 \\
-\midrule
-\multicolumn{6}{@{}l}{Other pre-declared load endpoints (heterogeneous; homogeneous)} \\
-dead + live envelope, het. & 0.0248 & 0.0315 & $-0.0067$ [$-0.0084$, $-0.0061$] & 21.4\% [19.5, 25.9] & 25, 21, 18 \\
-dead + live envelope, hom. & 0.0170 & 0.0220 & $-0.0050$ [$-0.0061$, $-0.0041$] & 22.7\% [19.0, 26.3] & 21, 31, 17 \\
-HL-93 service, het. & 0.0331 & 0.0507 & $-0.0176$ [$-0.0209$, $-0.0156$] & 34.7\% [31.9, 38.8] & 36, 36, 32 \\
-HL-93 service, hom. & 0.0226 & 0.0359 & $-0.0133$ [$-0.0145$, $-0.0122$] & 37.2\% [34.3, 39.5] & 36, 44, 31 \\
-HL-93 Strength~I, het. & 0.0352 & 0.0581 & $-0.0229$ [$-0.0267$, $-0.0196$] & 39.4\% [35.8, 43.6] & 40, 42, 36 \\
-HL-93 Strength~I, hom. & 0.0237 & 0.0416 & $-0.0179$ [$-0.0198$, $-0.0161$] & 43.0\% [40.0, 45.7] & 42, 48, 39 \\
-random axles, het. & 0.0637 & 0.0989 & $-0.0352$ [$-0.0402$, $-0.0294$] & 35.6\% [30.7, 39.1] & 33, 37, 36 \\
-random axles, hom. & 0.0534 & 0.0832 & $-0.0298$ [$-0.0339$, $-0.0255$] & 35.8\% [32.1, 39.5] & 38, 34, 36 \\
-random patch, het. & 0.0514 & 0.0710 & $-0.0195$ [$-0.0223$, $-0.0164$] & 27.5\% [23.9, 30.9] & 30, 29, 23 \\
-random patch, hom. & 0.0389 & 0.0546 & $-0.0157$ [$-0.0180$, $-0.0134$] & 28.7\% [25.3, 31.9] & 27, 32, 27 \\
-random dead + live, het. & 0.0265 & 0.0331 & $-0.0066$ [$-0.0083$, $-0.0057$] & 19.9\% [17.8, 23.7] & 23, 16, 21 \\
-random dead + live, hom. & 0.0191 & 0.0241 & $-0.0050$ [$-0.0061$, $-0.0042$] & 20.6\% [17.9, 24.0] & 17, 30, 15 \\
-random full deck, het. & 0.0256 & 0.0315 & $-0.0059$ [$-0.0071$, $-0.0045$] & 18.6\% [14.7, 21.8] & 19, 21, 15 \\
-random full deck, hom. & 0.0181 & 0.0220 & $-0.0039$ [$-0.0051$, $-0.0031$] & 17.8\% [14.3, 22.0] & 12, 26, 14 \\
-one-sided patch, het. & 0.0683 & 0.0919 & $-0.0236$ [$-0.0279$, $-0.0193$] & 25.7\% [22.0, 29.1] & 21, 28, 27 \\
-one-sided patch, hom. & 0.0508 & 0.0697 & $-0.0189$ [$-0.0237$, $-0.0164$] & 27.1\% [24.0, 31.2] & 27, 29, 25 \\
-offset patch, het. & 0.1038 & 0.1349 & $-0.0311$ [$-0.0378$, $-0.0247$] & 23.1\% [19.1, 26.7] & 19, 26, 24 \\
-offset patch, hom. & 0.0784 & 0.1065 & $-0.0281$ [$-0.0343$, $-0.0239$] & 26.4\% [22.9, 30.2] & 22, 31, 26 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\caption{P90 envelope error of models derived from published surrogates.}
-\label{tab:derived}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}llcc@{}}
-\toprule
-Model & Data, budget, seeds & P90 het.\ / hom. & L and N on the same frames \\
-\midrule
-derived from \citet{vo2026_attentionbased_graph_neural}, matched width & development, 150 epochs, 3 & 0.1219 / 0.1008 & L 0.0383 / 0.0287; N 0.0582 / 0.0448 \\
-the same, published width & development, 150 epochs, 1 & 0.1404 / 0.1187 & \\
-\midrule
-derived from \citet{chou2024_structgnn_efficient_graph} & sealed test, 75 epochs, 3 & 0.9092 / 0.9419 & L 0.0541 / 0.0411; N 0.1225 / 0.0780 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\smallskip
-{\footnotesize An error of 1.0 is the error of a predictor that returns zero. The second adaptation did not learn the task at this budget.}
-\end{table}
-
-\clearpage
-
-\section{Construction controls and references}\label{app:construction}
-
-The comparison of the load-linear constructions and of the two reduced versions of L is reported in \cref{sec:res_construction} (\cref{fig:construction}; exact values in \cref{tab:construction}, \ref{app:values}). T and the two adaptations of published surrogates (\cref{tab:derived}) use the reported training settings without independent task-specific tuning. Jft retains its separate fine-tuning schedule. The comparisons concern these reference implementations and budgets.
-
-\section{Decision-level measures}\label{app:decision}
-
-% rank: sealed secondary
-The lower envelope error carries over to governing-member identification and nominal-threshold assessment. Under the sweep envelope, the governing member is missed beyond a tolerance of 1\% of utilisation in 3.3\% / 4.0\% of the test frames by L and in 8.1\% / 9.2\% by N; strict miss rates are high for both models (9\% / 43\% for L) because many members are nearly equally utilised. The maximum utilisation of a frame is under-estimated by more than 5\% in 0.1\% / 0.0\% of the frames by L and in 1.6\% / 0.5\% by N, and by more than 10\% in none. Under the HL-93 Strength~I loading, 523 / 498 of the 600 frames have an FE maximum within 0.1 of the limit; the pass--fail outcome is flipped in 7.2\% / 3.3\% of the frames by L and in 9.3\% / 4.8\% by N, and flipped to the unsafe side in 1.8\% / 1.2\% against 3.2\% / 2.8\%. For a frame at 0.98 to 1.02 of the nominal limit, an error of one or two percent of utilisation can change the outcome; these cases require conventional member assessment. \Cref{fig:decision} shows the four rates.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/v6_decision.pdf}
-\caption{Decision-level measures for L and N on the sealed test (150 epochs, mean of three seeds). Upper rows: sweep envelope; lower rows: HL-93 Strength~I.}
-\label{fig:decision}
-\end{figure}
-
-\Cref{tab:decision_ci} gives the counts per seed and the paired intervals. L misses the governing member less often than N in both regimes, and the paired intervals, computed after the test was opened, exclude zero. The under-estimation measure is descriptive; in the homogeneous regime eight of the nine events of N come from one seed.
-
-\begin{table}[tbp]
-\centering
-\caption{Counts per seed of the two pre-declared decision-level measures for L and N on the sealed test, and paired difference of the rates with 95\% bootstrap interval.}
-\label{tab:decision_ci}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}llccc@{}}
-\toprule
-Measure & Sections & L: frames of 600, per seed & N: frames of 600, per seed & Difference (95\% CI) \\
-\midrule
-governing member missed beyond 1\% & heterogeneous & 16, 19, 25 & 53, 51, 42 & $-4.8$ [$-6.4$, $-3.3$] \\
- & homogeneous & 20, 28, 24 & 53, 53, 60 & $-5.2$ [$-6.8$, $-3.7$] \\
-frame maximum under-estimated by more than 5\% & heterogeneous & 0, 1, 0 & 8, 10, 10 & $-1.5$ [$-2.2$, $-0.9$] \\
- & homogeneous & 0, 0, 0 & 1, 8, 0 & $-0.5$ [$-0.9$, $-0.2$] \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\section{Exact values of the result figures}\label{app:values}
-
-% Added 2026-11-29: the tables behind \cref{fig:construction,fig:placement,fig:operator}, moved here from the Results section.
-\begin{table}[tbp]
-\centering
-\caption{P90 envelope error of the construction controls on the sealed test at 150 epochs and reduction of L against each.}
-\label{tab:construction}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}lllcc@{}}
-\toprule
-Model & Description & Linear in the load & P90 het.\ / hom. & Reduction by L, het.\ / hom. \\
-\midrule
-L & proposed local--global operator & by parameterisation & 0.0383 / 0.0281 & -- \\
-N & nonlinear twin of L & no & 0.0570 / 0.0462 & 32.9\% / 39.2\% \\
-T & generic graph Transformer & no & 0.0944 / 0.0798 & 59.5\% / 64.8\% \\
-F & direct force network, load as node feature & no & 0.1085 / 0.0932 & 64.7\% / 69.8\% \\
-U & unit-load training, superposed & by superposition & 0.0896 / 0.0679 & 57.3\% / 58.7\% \\
-G & global low-rank operator & by parameterisation & 0.1452 / 0.1230 & 73.6\% / 77.2\% \\
-Jft$^\dagger$ & fine-tuned unit-response model & by superposition & 0.1409 / 0.1034 & 72.8\% / 72.8\% \\
-L without local mixing & reduced version of L & by parameterisation & 0.0722 / 0.0604 & 47.0\% / 53.5\% \\
-L without global exchange & reduced version of L & by parameterisation & 0.1190 / 0.1243 & 67.8\% / 77.4\% \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\smallskip
-{\footnotesize $^\dagger$ different training schedule (36-epoch fine-tune); comparison at unequal budget.}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\caption{P90 envelope error and envelope-level superposition discrepancy for the ways of imposing superposition. Panel A: sealed test (post hoc). Panel B: development frames 100--199 (exploratory).}
-\label{tab:placement}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}llccc@{}}
-\toprule
-Superposition imposed & Model & Direct & With linear fit & Superposition discrepancy \\
-\midrule
-\multicolumn{5}{@{}l}{Panel A: sealed test frames (post hoc)} \\
-in the parameterisation & L & 0.0383 / 0.0281 & identical & 0 (exact) \\
-not imposed & N & 0.0570 / 0.0462 & 0.0550 / 0.0426 & -- \\
-\midrule
-\multicolumn{5}{@{}l}{Panel B: development frames (exploratory)} \\
-in the parameterisation & L & 0.0383 / 0.0287 & identical & $<10^{-6}$ \\
-not imposed & N & 0.0582 / 0.0448 & 0.0551 / 0.0412 & 0.055 / 0.059 \\
-penalty, $\lambda = 0.1$ & N + penalty & 0.0568 / 0.0419 & 0.0534 / 0.0410 & 0.026 / 0.026 \\
-penalty, $\lambda = 10$ & N + penalty & 0.0567 / 0.0449 & 0.0559 / 0.0422 & 0.007 / 0.007 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{table}[tbp]
-\centering
-\caption{Member-force error and normalised spectral-norm operator error on development frames 100--199 (mean of three seeds).}
-\label{tab:operator}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Load set & L (operator) & N, direct & N, fitted operator & Ratio fitted N to L \\
-\midrule
-dead + live & 0.0342 / 0.0254 & 0.0448 / 0.0345 & 0.0430 / 0.0313 & 1.26 / 1.23 \\
-mixed training kinds, fresh draws & 0.0460 / 0.0344 & 0.0664 / 0.0526 & 0.0645 / 0.0507 & 1.40 / 1.47 \\
-single axle, one side & 0.0579 / 0.0489 & 0.0984 / 0.0891 & 0.0922 / 0.0848 & 1.59 / 1.73 \\
-unit nodal loads$^\ddagger$ & 0.0644 / 0.0568 & 0.1250 / 0.1137 & 0.3691 / 0.3917 & -- \\
-\midrule
-normalised spectral-norm operator error $r_{\max}$ over the fitting-load space & 0.0502 / 0.0368 & -- & 0.0869 / 0.0821 & 1.73 / 2.23 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\smallskip
-{\footnotesize $^\ddagger$ outside the training load kinds; partly outside the space of the fitting loads of the fit.}
-\end{table}

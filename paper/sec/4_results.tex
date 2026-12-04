@@ -26,7 +26,7 @@ Budget & Endpoint & L & N & Reduction (95\% CI) & Per seed \\
 \end{adjustbox}
 \end{table}
 
-The gain does not depend on a particular seed, family or loading. It is positive for each of the three paired seeds and in each of the three bridge families, and every interval excludes zero (\ref{app:tables}). It holds in the base state and on every other pre-declared load endpoint, and it is among the largest for the HL-93 loadings, which were excluded from response-supervised training (\cref{fig:primary}b). The structure-conditioned operator learned from the training loads is therefore reused successfully for load patterns that the network has not been trained on. With a shorter budget of 75 epochs the gain is larger, and in an exploratory run of 300 epochs it stays at about 35\% in both regimes, so N closes part of the gap with longer training but does not close it within the budgets tested (\ref{app:e300}).
+The gain does not depend on a particular seed, family or loading. It is positive for each of the three paired seeds and in each of the three bridge families, and every interval excludes zero (Supplementary Table~\ref{S-tab:sealed_ci}). It holds in the base state and on every other pre-declared load endpoint, and it is among the largest for the HL-93 loadings, which were excluded from response-supervised training (\cref{fig:primary}b). The structure-conditioned operator learned from the training loads is therefore reused successfully for load patterns that the network has not been trained on. With a shorter budget of 75 epochs the gain is larger, and in an exploratory run of 300 epochs it stays at about 35\% in both regimes, so N closes part of the gap with longer training but does not close it within the budgets tested (Supplementary Section~\ref{S-supp:e300}).
 
 \begin{figure}[!tbp]
 \centering
@@ -40,7 +40,7 @@ On individual bridges, the smaller envelope error corresponds to more accurate e
 \subsection{Governing-member identification and threshold checks}
 \label{sec:res_decision}
 
-The lower envelope error translates into fewer wrong engineering decisions. With the frozen predictions on the sealed test, L misses the governing member about half as often as N, and it under-estimates the frame maximum by more than 5\% in almost no frame (\cref{tab:decision}). The miss rate was a prespecified secondary measure; its paired interval, computed after the test was opened from the frozen prediction files, excludes zero in both regimes. The per-seed counts are given in \cref{tab:decision_ci} (\ref{app:decision}).
+The lower envelope error translates into fewer wrong engineering decisions. With the frozen predictions on the sealed test, L misses the governing member about half as often as N, and it under-estimates the frame maximum by more than 5\% in almost no frame (\cref{tab:decision}). The miss rate was a prespecified secondary measure; its paired interval, computed after the test was opened from the frozen prediction files, excludes zero in both regimes. The per-seed counts are given in Supplementary Table~\ref{S-tab:decision_ci}.
 
 \begin{table}[!tbp]
 \centering
@@ -88,7 +88,7 @@ Where the remaining errors sit on a bridge is shown in \cref{fig:cases,fig:cases
 \subsection{Superposition consistency and predictive accuracy}
 \label{sec:res_placement}
 
-The benefit of the proposed operator is not a by-product of satisfying superposition. Imposing superposition on the nonlinear twin makes it consistent with the load-combination rule but does not make it as accurate as L. \Cref{fig:placement} places each model by its envelope-level superposition discrepancy and its envelope error against FE (values in \cref{tab:placement}, \ref{app:values}). Both procedures move N to the left, towards exact consistency, while its error against FE remains close to that of N and well above that of L. The percentages in the figure give the reduction of L against N on these development frames.
+The benefit of the proposed operator is not a by-product of satisfying superposition. Imposing superposition on the nonlinear twin makes it consistent with the load-combination rule but does not make it as accurate as L. \Cref{fig:placement} places each model by its envelope-level superposition discrepancy and its envelope error against FE (values in Supplementary Table~\ref{S-tab:placement}). Both procedures move N to the left, towards exact consistency, while its error against FE remains close to that of N and well above that of L. The percentages in the figure give the reduction of L against N on these development frames.
 
 \begin{figure}[!tbp]
 \centering
@@ -104,7 +104,7 @@ Consistency with superposition and accuracy against FE are thus two different pr
 \subsection{Accuracy of the learned response operators}
 \label{sec:res_operator}
 
-The advantage of L is present in the response relation itself and not only in the envelope. \Cref{fig:operator} compares member forces against FE load case by load case (\cref{eq:case-error}) and the normalised spectral-norm operator error (\cref{eq:rmax}) on development frames; the values are given in \cref{tab:operator} (\ref{app:values}). On loads not used in the linear fit, L has the lowest member-force error on all three load sets (the boxed numbers in \cref{fig:operator}a,b give the ratio of the fitted operator to L), and the seed ranges of L and of the operator fitted to N do not overlap (\cref{fig:operator}a,b). The fitted operator is not extrapolating on these loads, because they lie inside the space spanned by its fitting loads.
+The advantage of L is present in the response relation itself and not only in the envelope. \Cref{fig:operator} compares member forces against FE load case by load case (\cref{eq:case-error}) and the normalised spectral-norm operator error (\cref{eq:rmax}) on development frames; the values are given in Supplementary Table~\ref{S-tab:operator}. On loads not used in the linear fit, L has the lowest member-force error on all three load sets (the boxed numbers in \cref{fig:operator}a,b give the ratio of the fitted operator to L), and the seed ranges of L and of the operator fitted to N do not overlap (\cref{fig:operator}a,b). The fitted operator is not extrapolating on these loads, because they lie inside the space spanned by its fitting loads.
 
 \begin{figure}[!tbp]
 \centering
@@ -113,14 +113,14 @@ The advantage of L is present in the response relation itself and not only in th
 \label{fig:operator}
 \end{figure}
 
-Over all load combinations that the fitting loads can represent, the operator fitted to N has about twice the spectral-norm error of the operator of L, and L has the smaller value in almost every frame (\cref{fig:operator}c, seed 0; means of three seeds in \cref{tab:operator}). The operators fitted to the penalised models are hardly better than the operator fitted to N. Enforcing superposition after or during training therefore does not recover the accuracy of the operator that L learns directly.
+Over all load combinations that the fitting loads can represent, the operator fitted to N has about twice the spectral-norm error of the operator of L, and L has the smaller value in almost every frame (\cref{fig:operator}c, seed 0; means of three seeds in Supplementary Table~\ref{S-tab:operator}). The operators fitted to the penalised models are hardly better than the operator fitted to N. Enforcing superposition after or during training therefore does not recover the accuracy of the operator that L learns directly.
 
 Incomplete coverage of the load space does not explain this difference. With fitting loads that span every loadable node, the fitted operator estimates individual influence coefficients much better, but its envelope error stays at 1.4 to 1.5 times that of L and its member-force errors on the three load sets do not change (\cref{fig:operator}d). Unit loads at single nodes, which neither L nor N saw in training, show the same ordering: queried directly, N has about twice the error of L.
 
 \subsection{Contribution of the local--global representation}
 \label{sec:res_construction}
 
-Once the load-linear form is adopted, the structure-conditioned response map still has to be constructed effectively, and the proposed local--global representation gives the highest accuracy among the constructions compared. Two prespecified alternative linear constructions, the unit-load superposition model U and the global low-rank operator G, have 2.3 to 4.4 times the error of L on the sealed test and are also less accurate than N (\cref{fig:construction}; values in \cref{tab:construction}, \ref{app:values}). Linearity alone therefore does not produce an accurate operator; the representation of the structural dependence determines how much of the benefit is realised. The numbers in \cref{fig:construction} give each mean and its ratio to L. All models were trained with the same budget of 150 epochs except Jft, which is a 36-epoch fine-tune of the 75-epoch U on its own schedule.
+Once the load-linear form is adopted, the structure-conditioned response map still has to be constructed effectively, and the proposed local--global representation gives the highest accuracy among the constructions compared. Two prespecified alternative linear constructions, the unit-load superposition model U and the global low-rank operator G, have 2.3 to 4.4 times the error of L on the sealed test and are also less accurate than N (\cref{fig:construction}; values in Supplementary Table~\ref{S-tab:construction}). Linearity alone therefore does not produce an accurate operator; the representation of the structural dependence determines how much of the benefit is realised. The numbers in \cref{fig:construction} give each mean and its ratio to L. All models were trained with the same budget of 150 epochs except Jft, which is a 36-epoch fine-tune of the 75-epoch U on its own schedule.
 
 \begin{figure}[!tbp]
 \centering
@@ -129,7 +129,7 @@ Once the load-linear form is adopted, the structure-conditioned response map sti
 \label{fig:construction}
 \end{figure}
 
-Within the proposed architecture, both propagation paths improve accuracy. Removing the global exchange or the local mixing, at an unchanged number of parameters, raises the error to 1.9 to 4.4 times that of the full model, while both reduced models remain exactly linear. The local path carries force through shared nodes, and the global path reaches parts of the frame beyond the local receptive field; neither is sufficient on its own. G, U and Jft differ from L in several respects, including operator rank, supervision and training schedule, so their results compare complete constructions, and the path ablations provide the more targeted architectural evidence. The load-as-feature models T and F, and an adaptation of the architecture of \citet{vo2026_attentionbased_graph_neural}, are also less accurate than N (\cref{tab:sealed_all,tab:derived}). The ratios in \cref{fig:construction} are ratios of the aggregate P90 errors and do not hold frame by frame. Implementation details and training schedules are given in \ref{app:construction}.
+Within the proposed architecture, both propagation paths improve accuracy. Removing the global exchange or the local mixing, at an unchanged number of parameters, raises the error to 1.9 to 4.4 times that of the full model, while both reduced models remain exactly linear. The local path carries force through shared nodes, and the global path reaches parts of the frame beyond the local receptive field; neither is sufficient on its own. G, U and Jft differ from L in several respects, including operator rank, supervision and training schedule, so their results compare complete constructions, and the path ablations provide the more targeted architectural evidence. The load-as-feature models T and F, and an adaptation of the architecture of \citet{vo2026_attentionbased_graph_neural}, are also less accurate than N (Supplementary Tables~\ref{S-tab:sealed_all} and~\ref{S-tab:derived}). The ratios in \cref{fig:construction} are ratios of the aggregate P90 errors and do not hold frame by frame. Implementation details and training schedules are given in Supplementary Section~\ref{S-supp:baselines}.
 
 \subsection{Accuracy under unseen structural configurations}
 \label{sec:res_structure}

@@ -1,0 +1,37 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\externaldocument[M-]{main}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage{lineno}
+\linenumbers
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\crefname{figure}{Fig.}{Figs.}\Crefname{figure}{Fig.}{Figs.}
+
+\title{Supplementary Material\\[0.5em]\large Learning structural dependence with exact load superposition: graph neural surrogates for multi-load bridge analysis}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This document supplements the main paper. Section, figure, table, equation and appendix numbers without the prefix S refer to the main paper. It gives the reference implementations of the comparison models (\cref{supp:baselines}), the effect of the training-load sampler (\cref{supp:sampler}), additional checks on the sealed test (\cref{supp:checks}), the 300-epoch training runs (\cref{supp:e300}), the full result tables (\cref{supp:tables}), the decision-level measures per seed (\cref{supp:decision}) and the exact values behind the result figures (\cref{supp:values}).
+
+\input{sec/S_supplementary}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\end{document}
