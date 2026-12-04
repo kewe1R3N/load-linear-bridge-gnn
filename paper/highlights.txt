@@ -1,7 +1,7 @@
 Highlights
 
-• A graph surrogate learns structural dependence with exact load superposition.
-• Held-out envelope errors are 33–39% lower than those of a nonlinear twin.
-• Governing-member misses are approximately halved in the held-out test.
-• Operator diagnostics distinguish accuracy from superposition consistency.
-• Structural coverage improves accuracy while retaining exact superposition.
+• A structure-conditioned graph operator learns member-force response coefficients.
+• Local propagation and global exchange build the map; the load path stays linear.
+• Envelope errors are 33–39% lower than those of a matched nonlinear twin.
+• Governing-member misses are approximately halved on held-out geometries.
+• Operator diagnostics and ablations quantify the value of the representation.

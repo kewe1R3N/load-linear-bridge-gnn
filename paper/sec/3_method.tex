@@ -1,95 +1,96 @@
 \section{Methodology}\label{sec:method}
 
-The method separates the load dependence fixed by linear mechanics from the structural dependence to be learned. We first define the member-force response operator and the engineering quantities derived from it, then present the load-linear architecture and its matched nonlinear twin. The training protocol and four evaluation levels specify how the architectural comparison (RQ1), the enforcement and construction diagnostics (RQ2) and the engineering and structural-configuration tests (RQ3) are assessed. \Cref{tab:design} links these questions to the comparisons, measurements and status of the evidence.
+This study parameterises the structure-dependent member-force operator through graph-based local propagation and global exchange, while preserving exact linearity along the load path. \Cref{sec:method-problem} defines the member-force response operator and the engineering quantities derived from it. \Cref{sec:method-L} presents the proposed load-linear network, and \cref{sec:method-models} the comparison models. \Cref{sec:method-data} describes the bridge frames and the training protocol, and \cref{sec:method-eval} the evaluation measures and the protocol under which the sealed test was evaluated. \Cref{tab:design} links the three challenges of \cref{sec:introduction} to the comparisons, measurements and status of the evidence.
 
 \begin{table}[tbp]
 \centering
-\caption{Design of the study: research questions, comparisons, evaluation levels and evidence status.}
+\caption{Design of the study: questions, comparisons, evaluation levels and status of the evidence.}
 \label{tab:design}
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
 \toprule
-Research question & What is varied & What is measured & Evidence and section \\
+Question & What is varied & What is measured & Evidence and section \\
 \midrule
-RQ1. Benefit of direct parameterisation & L against N: matched backbone, data, budget and scoring; linear versus nonlinear load path & envelope error (level~1) & sealed primary; \cref{sec:res_primary} \\
-RQ2. Enforcement and operator accuracy & N with a penalty; N with a linear operator fitted afterwards; same network & envelope-level superposition discrepancy (level~2) against envelope error (level~1); member forces and operator-norm error (level~3) & post hoc and exploratory; \cref{sec:res_placement,sec:res_operator} \\
-RQ2. Operator construction & other exactly linear constructions (U, Jft, G); L without one path & envelope error (level~1) & sealed secondary; \cref{sec:res_construction} \\
-RQ3. Engineering benefit and scope & L against N on engineering decisions; structural configurations absent from training & decision measures (level~4); envelope error (level~1) & sealed secondary and exploratory; \cref{sec:res_decision,sec:res_structure} \\
+Benefit of encoding load linearity & L against N: matched backbone, data, budget and scoring; linear versus nonlinear load path & envelope error (level~1) & sealed primary; \cref{sec:res_primary} \\
+Consistency against accuracy & N with a penalty; N with a linear operator fitted afterwards; same network & superposition discrepancy (level~2) against envelope error (level~1); member forces and operator-norm error (level~3) & post hoc and exploratory; \cref{sec:res_placement,sec:res_operator} \\
+Operator construction & other exactly linear constructions (U, Jft, G); L without one path & envelope error (level~1) & sealed secondary; \cref{sec:res_construction} \\
+Engineering decisions and structural scope & L against N on engineering decisions; structural configurations absent from training & decision measures (level~4); envelope error (level~1) & sealed secondary and exploratory; \cref{sec:res_decision,sec:res_structure} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Multi-load structural analysis and problem formulation}\label{sec:method-problem}
 
-\paragraph{Operator target} A bridge frame $\theta$ is described as a graph of nodes and of beam-column and pin-ended truss members with their sections and supports. Its first-order linear-elastic FE response operator is
+A bridge frame $\theta$ is described as a graph of nodes and of beam-column and pin-ended truss members with their sections and supports. Its first-order linear-elastic FE response operator is
 \begin{equation}
   \mathbf{s} = \mathbf{H}(\theta)\,\mathbf{f}, \qquad \mathbf{H}(\theta)=\mathbf{B}(\theta)\,\mathbf{K}(\theta)^{-1}\,\mathbf{P}(\theta),
   \label{eq:fe-operator}
 \end{equation}
-where $\mathbf{f}$ contains the admissible deck-node load coordinates (vertical loads at the loadable deck nodes), $\mathbf{P}$ embeds them in the force vector of the free degrees of freedom, $\mathbf{K}$ is the stiffness matrix of the free degrees of freedom, $\mathbf{B}$ maps the free displacements to the reported member forces and $\mathbf{s}$ collects these forces. Column $j$ of $\mathbf{H}(\theta)$ contains the influence coefficients for a unit load at deck node $j$. The load action is known from mechanics; the surrogate approximates the structural dependence through $\mathbf{H}_\phi(\theta)\approx\mathbf{H}(\theta)$, retaining nonlinear dependence on $\theta$ while preserving linearity of the response in $\mathbf{f}$. The exact linearity claim applies to the signed member-force vector before utilisation is computed; the utilisation index and the envelope defined below are nonlinear functions of these forces and are evaluated after the linear response map is applied.
+where $\mathbf{f}$ contains the admissible deck-node load coordinates (vertical loads at the loadable deck nodes), $\mathbf{P}$ embeds them in the force vector of the free degrees of freedom, $\mathbf{K}$ is the stiffness matrix of the free degrees of freedom, $\mathbf{B}$ maps the free displacements to the reported member forces and $\mathbf{s}$ collects these forces. Column $j$ of $\mathbf{H}(\theta)$ contains the influence coefficients for a unit load at deck node $j$, and row $i$ is the influence line of force component $i$. The load action is known from mechanics. For a fixed structure the surrogate therefore takes the form $\hat{\mathbf{s}}=\mathbf{H}_\phi(\theta)\mathbf{f}$, and the learning task is the map
+\begin{equation}
+  \theta \longmapsto \mathbf{H}_\phi(\theta) \approx \mathbf{H}(\theta),
+  \label{eq:struct-map}
+\end{equation}
+that is, how the member-force response coefficients change when geometry, connectivity, sections and supports change. Exact superposition is a property of the model form; the substantive problem is to represent this structure-dependent map accurately on graphs that vary from sample to sample. This linearity applies to the signed member-force vector; the utilisation index and the envelope defined below are nonlinear functions of these forces and are evaluated after the linear response map has been applied.
 
-\Cref{fig:mechanism} illustrates how the known form structures the learning task. A row of the operator is an influence line. A combined-load response observation gives one linear equation in its influence ordinates; several independent load observations can jointly constrain that row. With the proposed parameterisation, any such observation for a frame supervises the same linear response mapping. A fit to an unrestricted predictor after training instead uses the predictor's responses as targets. The schematic illustrates the difference in supervision with hypothetical load cases on one beam; it does not depict the training dataset, in which each training item carries one sampled load case, and it does not assume that the observations for an individual frame identify every influence ordinate. Across the training set, the GNN learns the shared dependence of these coefficients on structural properties.
+The operator is supervised through combined-load responses. For a training item with load $\mathbf{f}$, the loss acts on $\mathbf{H}_\phi(\theta)\mathbf{f}$, a load-weighted combination of the operator columns, so each observation gives linear equations in the influence ordinates of the rows (\cref{fig:mechanism}). The training items, each carrying one sampled load case on its own frame, jointly train the map of \cref{eq:struct-map}; at evaluation, all load queries on one structure share the same linear relation. A linear fit to an unrestricted predictor after training instead uses the predictor's own responses as targets. The schematic uses hypothetical load cases on one beam and does not depict the training data; the study does not assume that the observations for an individual frame identify every influence ordinate, nor does it measure sample efficiency separately.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figures/v7_mechanism.pdf}
-\caption{Explanation of the parameterisation on a simply supported beam of span 4 with unit load positions at 1, 2 and 3 and the mid-span bending moment as the response. Blue: what the model holds for a frame (the operator, its rows, the influence ordinates); ochre: loads; grey: responses; red: a model without a shared row. (a) The operator $\mathbf{H}_\phi(\theta)$ applied to a load vector. (b) One row of the operator: the influence line of the mid-span moment, with exact ordinates $h_1, h_2, h_3$. (c) Three load cases as bar charts in which the bar width is the load and the bar height is the influence ordinate; the number in a bar is its area. (d) The plane of the ordinates $h_1$ and $h_2$: each line is the set of rows that reproduce the exact response of one load case on positions 1 and 2; the star is the exact row. (e) The same plane for answers that do not follow one row; the open circle is the least-squares row fitted to the three lines. Panels (d) and (e) illustrate how hypothetical combined-load observations constrain one operator row; they do not depict the training dataset, and the lines of panel (e) are not computed from a trained model.}
+\caption{The load-linear parameterisation on a simply supported beam, with the mid-span bending moment as the response. (a) Operator applied to a load vector. (b) One operator row: the influence line with ordinates $h_1, h_2, h_3$. (c) Three load cases; bar width is the load and bar height the influence ordinate. (d) Plane of the ordinates $h_1$ and $h_2$ with one line per load case and the exact row (star). (e) The same plane for responses that do not follow one row, with the least-squares row (open circle). Blue: operator and ordinates; ochre: loads; grey: responses; red: a model without a shared row.}
 \label{fig:mechanism}
 \end{figure}
 
-\paragraph{Engineering target} The engineering quantity is the member utilisation. For a beam member $e$ under load case $k$,
+The engineering quantity is the member utilisation. For a beam member $e$ under load case $q$,
 \begin{equation}
-  u_k(e) = \frac{|N|}{f_y A} + \max_{s\in\{i,j\}}\left(\frac{|M_{y,s}|}{f_y W_y}+\frac{|M_{z,s}|}{f_y W_z}\right),
+  u_q(e) = \frac{|N|}{f_y A} + \max_{s\in\{i,j\}}\left(\frac{|M_{y,s}|}{f_y W_y}+\frac{|M_{z,s}|}{f_y W_z}\right),
   \label{eq:util}
 \end{equation}
-and $u_k(e)=|N|/(f_y A)$ for a truss member, with the elastic section moduli $W_y$, $W_z$ and $f_y=355$~MPa. Over a set $\mathcal{P}$ of live-load placements, each a separate static load case, the utilisation envelope of member $e$ is $U(e)=\max_{k\in\mathcal{P}}u_k(e)$, and the governing member is the main member with the largest envelope value. The index leaves out stability, shear, torsion and dynamic effects and is not a design-code check (\ref{app:data}).
+and $u_q(e)=|N|/(f_y A)$ for a truss member, with the axial force $N$, the end moments $M_{y,s}$ and $M_{z,s}$, the section area $A$, the elastic section moduli $W_y$, $W_z$ and $f_y=355$~MPa. Over a set $\mathcal{P}$ of live-load placements, each a separate static load case, the utilisation envelope of member $e$ is $U(e)=\max_{q\in\mathcal{P}}u_q(e)$, and the governing member is the main member with the largest envelope value. The index leaves out stability, shear, torsion and dynamic effects and is not a design-code check (\ref{app:data}).
 
-\subsection{Structure-conditioned load-linear graph neural network (L)}\label{sec:method-L}
+\subsection{Structure-conditioned load-linear graph neural network}\label{sec:method-L}
 
 \input{figures/arch_L_float}
 
-The proposed model L predicts
+The proposed model predicts
 \begin{equation}
 \hat{\mathbf{s}}(\theta,\mathbf{f}) = \mathbf{H}_\phi(\theta)\,\mathbf{f}
 \label{eq:loadlin}
 \end{equation}
-with a structure stream, a load stream and a read-out (\cref{fig:arch_L}; equations, layer sizes and parameter counts in \ref{app:models}).
+and is referred to as L, for load-linear. As shown in \cref{fig:arch_L}, the operator is built in four steps: a structure branch determines the coefficients used for load propagation; the load is lifted into a node state and propagates along a linear path; local propagation and global exchange together form the structure-dependent response map; and member forces are obtained by a linear read-out (equations, layer sizes and parameter counts in \ref{app:models}). The structure branch is a graph neural network of five layers and width 256 with a virtual node. It encodes geometry, supports and section stiffness only and returns features of the nodes and of the directed members, from which every weight of the load stream is generated; no load enters it.
 
-\paragraph{Structure stream} A graph neural network of five layers and width 256 with a virtual node encodes geometry, supports and section stiffness only. It returns features of the nodes and of the directed members, from which every weight of the load stream is generated; no load enters it.
+The load stream propagates the load through the frame with these structure-dependent weights. The load is divided by the largest nodal load $s_F$ and projected linearly into 32 channels. In each of eight rounds, a self term and a local mixing between neighbouring nodes represent the transfer of force through shared nodes. In the same round, a global exchange gathers the load state of the whole frame and returns it to every node, which provides a path for the long-range coupling associated with $\mathbf{K}(\theta)^{-1}$, including connections beyond the receptive field of eight local rounds. The contribution of the two paths within this model is tested by ablation (\cref{sec:res_construction}).
 
-\paragraph{Local propagation} The load is divided by the largest nodal load $s_F$ and projected linearly into 32 channels. In each of eight rounds, weights generated from the structure features apply a self term and a local mixing between neighbouring nodes, which represents the transfer of force through shared nodes.
-
-\paragraph{Global exchange} In every round a global exchange gathers the load state of the whole frame and returns it to every node. This provides a path for representing the long-range coupling associated with $\mathbf{K}(\theta)^{-1}$, including connections beyond the receptive field of eight local rounds. Local propagation and global exchange therefore complement one another as architectural components; their contributions within this model are tested by ablation (\cref{sec:res_construction}).
-
-\paragraph{Exact linearity} For a fixed structure, the load stream and read-out consist of linear maps with structure-dependent coefficients, without additive biases or nonlinear activations. The input scale $s_F$ is cancelled by the output scaling (with the fixed structural reference length for moments), so the complete mapping from the load coordinates to the signed member forces is linear, including signed combinations, up to floating-point round-off (\ref{app:models}).
-
-\paragraph{Operator extraction and reuse} For a frame, the structure stream runs once. One batch of unit load vectors returns the whole operator $\mathbf{H}_\phi(\theta)$, and any load position or load combination in the prescribed load coordinates then follows from one matrix product.
+For a fixed structure, the load stream and the read-out consist of linear maps with structure-dependent coefficients, without additive biases or nonlinear activations. The input scale $s_F$ is cancelled by the output scaling, so the complete mapping from the load coordinates to the signed member forces is linear, including signed combinations, up to floating-point round-off (\ref{app:models}). In use, the structure branch runs once per frame, one batch of unit load vectors returns the whole operator $\mathbf{H}_\phi(\theta)$, and any load position or load combination in the prescribed load coordinates then follows from one matrix product.
 
 \subsection{Comparative models and linearity enforcement strategies}\label{sec:method-models}
 
-All models share the structural input and the member-force output, and all divide the load by $s_F$. The shared input and output scaling makes the unrestricted predictors positively homogeneous whenever both the original and the rescaled load remain above the numerical floor of the scale ($10^{-9}$ in load units, far below any load used here). L and the other linear constructions additionally preserve additivity and signed linearity, up to floating-point error. The superposition comparisons therefore focus on additivity, namely whether the response to two loads together equals the sum of their individual responses (\cref{tab:models}).
+The comparison models are named after how the load enters them (\cref{tab:models}). N is the nonlinear twin of L: it keeps the structure branch and the propagation backbone of L and adds a bias and a GELU activation in the load stream, so that L and N differ only in whether the load path is linear. Two procedures impose superposition on N in other ways, a superposition penalty during training and a linear operator fitted to the trained N. Three further constructions are exactly linear in the load but are built differently: U, a force network trained on unit loads whose responses are superposed; Jft, the same network fine-tuned through the superposition on combined loads; and G, a Green-operator-type model whose load enters through load moments on fixed spline functions. T, a graph Transformer, and F, a direct force network, take the load as a node feature, as many published surrogates do. Finally, two capacity-matched ablations of L remove either the global exchange or the local mixing.
+
+All models share the structural input and the member-force output, and all divide the load by $s_F$. The shared scaling makes the unrestricted predictors positively homogeneous whenever both the original and the rescaled load remain above the numerical floor of the scale ($10^{-9}$ in load units, far below any load used here). L and the other linear constructions additionally preserve additivity and signed linearity, up to floating-point error. The superposition comparisons therefore concern additivity, namely whether the response to two loads together equals the sum of their individual responses.
 
 \begin{table}[tbp]
 \centering
 \renewcommand{\arraystretch}{0.92}
-\caption{Models compared and the purpose of each. Part A: matched primary comparison (L and N) and follow-up enforcement diagnostics. Part B: alternative constructions and ablations.}
+\caption{Models compared. Part A: matched comparison and enforcement diagnostics. Part B: alternative constructions and ablations.}
 \label{tab:models}
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xc@{}}
 \toprule
 Model & Purpose in the comparison & How the load enters & Exactly linear \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Part A: matched comparison and enforcement diagnostics}} \\
+\multicolumn{4}{@{}l}{Part A: matched comparison and enforcement diagnostics} \\
 L & proposed: superposition written into the parameterisation & structure-conditioned linear propagation, $\hat{\mathbf{s}} = \mathbf{H}_\phi(\theta)\,\mathbf{f}$ & yes \\
 N & controlled baseline: nonlinear twin of L & as L, with biases and GELU in the load stream (295 more parameters) & no \\
 N + penalty & enforcement during training & as N, with a superposition penalty in the loss & no \\
 N + linear fit & enforcement after training & minimum-norm least-squares operator fitted to the outputs of N & yes \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Part B: diagnostic constructions and ablations}} \\
+\multicolumn{4}{@{}l}{Part B: diagnostic constructions and ablations} \\
 U & another load-linear construction & force network queried with unit loads, responses superposed & yes \\
 Jft & another load-linear construction & U fine-tuned on combined loads through the superposition & yes \\
 G & another load-linear construction & load moments on fixed spline functions, structure-dependent low-rank operator & yes \\
-T & usual load-as-feature design & load as node input of a graph transformer & no \\
+T & usual load-as-feature design & load as node input of a graph Transformer & no \\
 F & direct load-as-feature force network & load as node input of the message-passing force network of U, trained on combined loads & no \\
 L without global exchange & contribution of the global path & L without the global exchange, capacity matched & yes \\
 L without local mixing & contribution of the local path & L without local edge mixing, capacity matched & yes \\
@@ -97,22 +98,17 @@ L without local mixing & contribution of the local path & L without local edge m
 \end{tabularx}
 \end{table}
 
-The penalty splits the load of each training case at random into two parts and penalises the difference between the sum of the two predictions and the prediction for the whole load; it needs no labels. The linear fit queries the trained N with $5n$ loads for a frame with $n$ loadable nodes and takes the minimum-norm least-squares operator that maps these loads to the outputs of N (\ref{app:models}). L and N provide the primary architectural contrast: the same structural encoder and propagation backbone, with biases and nonlinear activations introduced in the load path of N. The enforcement diagnostics act on N. U, Jft, G, T and F compare alternative constructions with several design differences; the capacity-matched ablations examine the two propagation paths within L.
+The penalty splits the load of each training case at random into two parts and penalises the difference between the sum of the two predictions and the prediction for the whole load; it needs no labels. The linear fit queries the trained N with $5n$ loads for a frame with $n$ loadable nodes and takes the minimum-norm least-squares operator that maps these loads to the outputs of N (\ref{app:models}). L and N provide the primary architectural contrast, and the two enforcement procedures act on N. U, Jft, G, T and F compare alternative constructions that differ from L in several respects, whereas the capacity-matched ablations examine the two propagation paths within L.
 
 \subsection{Numerical testbed and training protocol}\label{sec:method-data}
 
-Three testbed choices connect the learning problem to multi-load engineering analysis (\cref{tab:setup}).
-\begin{itemize}
-  \item \emph{Three bridge families.} Tied arches, multi-girder grillages and Vierendeel frames carry load along different paths, which examines performance across the three represented structural families.
-  \item \emph{Edited state as the primary endpoint.} A controlled section-property perturbation of one member gives a stiffness distribution that the sizing rule does not produce, so a model cannot rely on the regularity of frames sized to a utilisation close to one; the base state is reported with it.
-  \item \emph{HL-93 excluded from response-supervised training.} The code loading tests whether the learned operator can be reused for load combinations absent from the training loads; HL-93 enters the data only through the sizing of the sections. One-sided and offset patches are part of the training distribution.
-\end{itemize}
+The testbed consists of three families of steel road bridge frames: tied arches, multi-girder grillages and Vierendeel frames (\cref{fig:families}). The three families carry load along different paths, so the comparison is not tied to one load-carrying system. The primary endpoint is evaluated in an edited state, in which one main member of each frame receives a controlled section-property perturbation. This gives a stiffness distribution that the sizing rule of the generator does not produce, so a model cannot rely on the regularity of frames sized to a utilisation close to one; the base state is reported with it. The AASHTO HL-93 loading is excluded from response-supervised training and enters the data only through the sizing of the sections, so it tests whether the learned operator can be reused for load combinations absent from the training loads. One-sided and offset patches are part of the training distribution. \Cref{tab:setup} summarises the data, loads and training configuration. Transverse members are not scored, because their labels do not contain the bending within their own span.
 
 \input{figures/families_float}
 
 \begin{table}[tbp]
 \centering
-\caption{Testbed, loads and training configuration. Transverse members are not scored, because their labels do not contain the bending within their own span.}
+\caption{Testbed, loads and training configuration.}
 \label{tab:setup}
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
@@ -130,23 +126,42 @@ Training & Heterogeneous training set with three section-resampled copies per st
 
 \subsection{Engineering metrics and evaluation protocol}\label{sec:method-eval}
 
-The evaluation distinguishes four levels: the target engineering prediction, consistency with load superposition at the level of the envelope, accuracy of the response operator and engineering decision quality (\cref{tab:metrics}; full definitions in \ref{app:eval}).
-
-\begin{table}[tbp]
+\begin{table}[!t]
 \centering
-\caption{The four levels of the engineering evaluation. Critical main members are those whose FE envelope is at least 50\% of the frame maximum; every seed is scored separately.}
+\caption{The four levels of the engineering evaluation.}
 \label{tab:metrics}
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Level & Measure & Definition \\
 \midrule
-1. Engineering prediction accuracy (primary) & P90 envelope error (P1 heterogeneous, P2 homogeneous) & Largest difference between predicted and FE utilisation envelope on the critical main members of a frame, divided by the frame maximum (\cref{eq:env-error}); 90th percentile over frames \\
-2. Superposition consistency & P90 envelope-level superposition discrepancy & Each sweep load is split at random into two parts; difference between the utilisation envelope of the summed member-force predictions and that of the prediction for the whole load, on the critical members and relative to the maximum of the latter envelope (\ref{app:eval}) \\
-3. Operator accuracy & P90 member-force error case by case; normalised spectral-norm operator error $r_{\max}$ & Utilisation of the difference between predicted and FE member forces on loads not used in the fit; $r_{\max}$: spectral norm of the scaled operator error over the load subspace of the fitting loads, relative to that of the FE operator (\cref{sec:res_operator}) \\
-4. Engineering decision quality & governing-member miss; under-estimation; HL-93 check flips & Miss: the FE envelope of the predicted governing member lies more than 1\% below the frame maximum; under-estimation: predicted frame maximum more than 5\% low; flips: \cref{sec:res_decision} \\
+1. Engineering prediction accuracy (primary) & P90 envelope error (P1 heterogeneous, P2 homogeneous) & \Cref{eq:env-error}; 90th percentile over frames \\
+2. Superposition consistency & P90 envelope-level superposition discrepancy & Each sweep load is split at random into two parts; difference between the utilisation envelope of the summed member-force predictions and that of the prediction for the whole load, relative to the maximum of the latter (\ref{app:eval}) \\
+3. Operator accuracy & P90 member-force error; normalised spectral-norm operator error $r_{\max}$ & Case-level error of \cref{eq:case-error} on loads not used in a linear fit; $r_{\max}$ of \cref{eq:rmax} \\
+4. Engineering decision quality & governing-member miss; under-estimation; HL-93 check flips & Miss: the FE envelope of the predicted governing member lies more than 1\% below the frame maximum; under-estimation: predicted frame maximum more than 5\% low; flip: FE and predicted frame maximum on different sides of a utilisation of one \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The primary endpoints, prespecified secondary comparisons, the wording to be used for each outcome, selected checkpoints and primary budget of 150 epochs were fixed in a protocol file with file hashes before the sealed test set was opened. The sealed test was evaluated once under this protocol. Follow-up analyses on sealed frames are identified as post hoc; additional development and structural-variation analyses are identified as exploratory. The main comparison pairs L and N by seed and takes the difference of their P90 errors. Its 95\% interval comes from a cluster bootstrap with 2,000 replicates over base geometries, and the results of the three seeds are listed separately to show the variation between training runs. The protocol set no significance threshold and no correction for multiple comparisons; intervals are reported as estimates of uncertainty over test geometries (\ref{app:eval}). The two section regimes share their base geometries, so the two primary endpoints are correlated and are not independent replications.
+The evaluation distinguishes four levels: the target engineering prediction, consistency with load superposition at the level of the envelope, accuracy of the response operator and engineering decision quality (\cref{tab:metrics}; full definitions in \ref{app:eval}). The primary measure is the envelope error of a frame $s$,
+\begin{equation}
+  E_s = \max_{e\in\mathcal{C}_s} \frac{\left|\hat{U}(e)-U(e)\right|}{U_\mathrm{max}},
+  \label{eq:env-error}
+\end{equation}
+where $\hat{U}$ and $U$ are the predicted and FE utilisation envelopes over the 40 placements of the primary sweep, $U_\mathrm{max}$ is the largest FE envelope value over the main members and $\mathcal{C}_s$ the critical main members, those whose FE envelope is at least half of $U_\mathrm{max}$. The 90th percentile over frames is used because an engineer is exposed to the poorly predicted frames, not to the typical one.
+
+The operator is also assessed before any maximum over load positions is taken. For a load case $q$, the case-level error is
+\begin{equation}
+  e_q = \frac{\max_{e} u\!\left(\hat{\mathbf{s}}_q(e)-\mathbf{s}_q(e)\right)}{\max_{e} u\!\left(\mathbf{s}_q(e)\right)},
+  \label{eq:case-error}
+\end{equation}
+the utilisation of the force residual on the main members relative to the largest FE utilisation of the case; the median over the cases of a frame is taken, and its P90 over frames is reported. To cover load combinations beyond a finite test set, let $\mathbf{Q}$ be an orthonormal basis of the load space spanned by the fitting loads of the linear fit, and let $\mathbf{W}$ divide each force component of a main member by its resistance in \cref{eq:util} (torsion is left out). With $\sigma_{\max}$ the largest singular value,
+\begin{equation}
+  r_{\max} = \frac{\sigma_{\max}\!\left(\mathbf{W}\,(\hat{\mathbf{H}}-\mathbf{H})\,\mathbf{Q}\right)}{\sigma_{\max}\!\left(\mathbf{W}\,\mathbf{H}\,\mathbf{Q}\right)}
+  \label{eq:rmax}
+\end{equation}
+is the largest scaled force error over all signed load combinations of unit norm in this space, relative to the largest scaled FE response over the same space. The two maxima may be attained by different loads, so $r_{\max}$ is not the largest relative error of an individual load case, and the maximising load does not correspond to a vehicle position.
+
+The primary endpoints, prespecified secondary comparisons, the wording to be used for each outcome, the selected checkpoints and the primary budget of 150 epochs were fixed in a protocol file with file hashes before the sealed test set was opened. The sealed test was evaluated once under this protocol. Follow-up analyses on sealed frames are identified as post hoc, and additional development and structural-variation analyses as exploratory. The main comparison pairs L and N by seed and takes the difference of their P90 errors. Its 95\% interval comes from a cluster bootstrap with 2,000 replicates over base geometries, and each seed is scored separately, with the results of the three seeds listed to show the variation between training runs. The protocol set no significance threshold and no correction for multiple comparisons; intervals are reported as estimates of uncertainty over test geometries (\ref{app:eval}). The two section regimes share their base geometries, so the two primary endpoints are correlated and are not independent replications.
+
+\FloatBarrier
